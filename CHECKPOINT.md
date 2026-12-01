@@ -112,16 +112,16 @@ CLAUDE.md · README.md · LICENSE · requirements.txt
 - 🔄 Da costruire oggi: l'app a 3 tab, `studi.py`, la sezione Organizzarsi (la versione precedente non è recuperabile e la rifacciamo), i file di dati.
 - ⚠️ Frasi in rumeno: rivedute dall'IA, **non ancora verificate da una persona madrelingua** (dichiarato nell'app).
 
-## 9. Piano fino alla consegna (16:00)
+## 9. Piano fino alla consegna (stop alle nuove funzioni: 15:45)
 | Ora | Cosa |
 |---|---|
 | 12:00–12:20 | Repo GitHub, `CLAUDE.md`, scaffold con uv, app a 3 tab, chat integrata |
 | 12:20–13:30 | **P0**: studi vicino a casa + fallback · timeline 393 giorni · Organizzarsi (semaforo, checklist, .ics, 3 casi) · frasi IT/RO |
 | 13:30 | **Controllo**: se siamo in ritardo si taglia nell'ordine indicato sotto |
-| 13:30–14:45 | **P1/P2**: domande al medico + nota + email · distanza e mappa · servizi · scheda QR · audio di riserva |
-| 14:45 | Stop alle nuove funzioni. Prova completa senza rete sul Mac della demo |
-| 14:45–15:40 | README, repo GitHub pubblico, video, pitch provato 2 volte |
-| 15:40–16:00 | Form di consegna |
+| 13:30–15:45 | **P1/P2**: domande al medico + nota + email · distanza e mappa · layout · servizi · scheda QR · audio di riserva |
+| 15:45 | Stop alle nuove funzioni. Prova completa senza rete sul Mac della demo |
+| in parallelo, entro la consegna | README, repo GitHub pubblico, video, pitch provato 2 volte |
+| prima della consegna | Form di consegna |
 
 **Ordine di taglio se alle 13:30 siamo in ritardo:** 1) servizi di supporto · 2) scheda stampabile/QR · 3) mappa (resta la lista con i km) · 4) ultime domande al medico (ne bastano 4).
 **Non si taglia mai:** le due lingue, il fallback offline, il disclaimer.

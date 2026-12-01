@@ -91,6 +91,33 @@ def frase_eta(s):
     return out
 
 
+ICONA_FASE = {"PHASE1": "🧪", "PHASE2": "🧪", "PHASE3": "💊", "PHASE4": "✅", "NA": "🩺", "OSSERVAZIONALE": "🔍"}
+
+
+@st.dialog("Informazioni sullo studio", width="large")
+def dettagli_studio(s):
+    sede = s["sedi"][0]
+    fase = F["fasi"][s["fase"]]
+    eta = frase_eta(s)
+    dove = {l: F["sede"][l].format(centro=sede["centro"], citta=sede["citta"], km=sede["km"]) for l in ("it", "ro")}
+    st.html(f"<a class='dv-ufficiale' href='{e(s['link'])}' target='_blank'>Vai al sito ufficiale ↗</a>"
+            f"<div class='dv-codice'>{e(s['nct'])}</div>")
+    chips([(FASE_BREVE[s["fase"]][0], True, None), (f"{sede['km']} km da casa", False, None), (sede["citta"], False, None)]
+          + ([("ESEMPIO", True, None)] if s["esempio"] else []))
+    col_it, col_ro = st.columns(2, gap="large")
+    with col_it:
+        etichetta("Per Andrei · in italiano")
+        st.markdown(f"**{fase['it']}**  \n{F['stato']['RECRUITING']['it']}  \n{eta['it']}.  \n{dove['it']}.")
+    with col_ro:
+        riquadro_ro(f"dett-{s['nct']}", [fase["ro"], F["stato"]["RECRUITING"]["ro"], eta["ro"] + ".", dove["ro"] + "."],
+                    voce_ro)
+    if len(s["sedi"]) > 1:
+        etichetta("Altre sedi vicine")
+        st.markdown("\n".join(f"- {x['centro']}, {x['citta']} – {x['km']} km" for x in s["sedi"][1:6]))
+    st.caption(f"Titolo originale: “{s['titolo']}”. {F['testo_originale']['it']} / {F['testo_originale']['ro']}")
+    st.caption("Per le domande da portare al medico su questo studio, aprite la sezione ② Orientarsi.")
+
+
 # ---------- intestazione ----------
 st.html(
     "<div class='dv-header'><div class='dv-logo'>DV</div><div>"
@@ -140,27 +167,25 @@ with tab_capire:
         else:
             st.error("Registro e copia non disponibili: studi di ESEMPIO, non reali.")
 
-    for n, s in enumerate(studi[:8]):
+    st.caption("Toccate una scheda per leggere tutte le informazioni, in italiano e in rumeno.")
+    colonne = st.columns(3, gap="medium")
+    for n, s in enumerate(studi[:12]):
         sede = s["sedi"][0]
-        fase = F["fasi"][s["fase"]]
         eta = frase_eta(s)
-        dove = {l: F["sede"][l].format(centro=sede["centro"], citta=sede["citta"], km=sede["km"]) for l in ("it", "ro")}
-        with st.container(border=True):
-            voci = [(s["nct"] + " ↗", True, s["link"]), (FASE_BREVE[s["fase"]][0], False, None),
-                    (f"{sede['km']} km da casa", False, None), (sede["citta"], False, None)]
-            if s["esempio"]:
-                voci.append(("ESEMPIO", True, None))
-            chips(voci)
-            col_it, col_ro = st.columns(2, gap="large")
-            with col_it:
-                etichetta("Per Andrei · in italiano")
-                st.markdown(f"**{fase['it']}**  \n{F['stato']['RECRUITING']['it']}  \n{eta['it']}.  \n{dove['it']}.")
-            with col_ro:
-                riquadro_ro(f"studio{n}", [fase["ro"], F["stato"]["RECRUITING"]["ro"], eta["ro"] + ".", dove["ro"] + "."],
-                            voce_ro)
-            st.caption(f"Titolo originale: “{s['titolo']}”. {F['testo_originale']['it']} / {F['testo_originale']['ro']}")
-    if len(studi) > 8:
-        st.caption(f"Altri {len(studi) - 8} studi sul registro: cercate “{patologia['query']}” su clinicaltrials.gov.")
+        with colonne[n % 3]:
+            with st.container(border=True, key=f"card-{n}"):
+                st.html(
+                    f"<a class='dv-ufficiale' href='{e(s['link'])}' target='_blank'>Vai al sito ufficiale ↗</a>"
+                    f"<div class='dv-codice'>{e(s['nct'])}{' · ESEMPIO' if s['esempio'] else ''}</div>"
+                    f"<div class='dv-card-testa'><span class='dv-icona'>{ICONA_FASE[s['fase']]}</span>"
+                    f"<span class='dv-card-titolo'>{e(FASE_BREVE[s['fase']][0].capitalize())}</span></div>"
+                    f"<p class='dv-card-riga'>📍 {e(sede['citta'])} · <strong>{sede['km']} km</strong> da casa</p>"
+                    f"<p class='dv-card-riga'>👤 {e(eta['it'])}</p>"
+                )
+                if st.button("Apri tutte le informazioni", key=f"apri-{n}", use_container_width=True):
+                    dettagli_studio(s)
+    if len(studi) > 12:
+        st.caption(f"Altri {len(studi) - 12} studi sul registro: cercate “{patologia['query']}” su clinicaltrials.gov.")
 
     st.subheader("Il viaggio di un farmaco")
     st.html(f"<div class='dv-avviso'><strong>{e(F['box_393']['it'])}</strong><br>{e(F['box_393']['ro'])}</div>")
@@ -235,13 +260,16 @@ with tab_orientarsi:
 # =====================================================================
 with tab_organizzarsi:
     st.subheader("Rinnovo del piano terapeutico")
-    scelte = [x["nome"] for x in casi] + ["Inserisco io la data"]
+    # I casi demo partono dall'attesa del centro scelto, così il colore corrisponde sempre al nome.
+    giorni_caso = {f"{x['colore']} – scade tra {centro['attesa_giorni'] + x['margine']} giorni":
+                   centro["attesa_giorni"] + x["margine"] for x in casi}
+    scelte = list(giorni_caso) + ["Inserisco io la data"]
     caso = st.radio("Caso di esempio", scelte, horizontal=True)
     if caso == scelte[-1]:
         scadenza = st.date_input("Data di scadenza del piano terapeutico", value=date.today() + timedelta(days=30),
                                  format="DD/MM/YYYY")
     else:
-        scadenza = date.today() + timedelta(days=next(x for x in casi if x["nome"] == caso)["giorni_alla_scadenza"])
+        scadenza = date.today() + timedelta(days=giorni_caso[caso])
 
     colore, margine, giorni = semaforo(scadenza, centro["attesa_giorni"])
     entro = data_prenotazione(scadenza, centro["attesa_giorni"])

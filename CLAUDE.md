@@ -1,6 +1,6 @@
 # Due Voci – regole per Claude Code
 
-Demo per un hackathon (consegna 16:00, stop alle nuove funzioni alle 14:45). Il prodotto è descritto in `00-idea-due-voci.md`, le specifiche in `02-specifiche-tecniche.md` e la chat in `05-chat-centro-caregiver.md`: leggili prima di scrivere codice.
+Demo per un hackathon (stop alle nuove funzioni alle 15:45). Il prodotto è descritto in `00-idea-due-voci.md`, le specifiche in `02-specifiche-tecniche.md` e la chat in `05-chat-centro-caregiver.md`: leggili prima di scrivere codice.
 
 ## Comandi
 - Setup: `uv venv --python 3.12 && uv pip install -r requirements.txt` (il python3 di sistema è 3.9: non usarlo).

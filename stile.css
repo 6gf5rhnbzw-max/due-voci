@@ -74,3 +74,14 @@ h1, h2, h3 { letter-spacing: -0.01em; color: var(--dv-testo); }
   .dv-tappa h4, .dv-tappa p, .dv-qui { text-align:left; }
   .dv-num { margin:0; }
 }
+
+/* Schede degli studi (griglia) */
+[class*="st-key-card-"] { min-height: 230px; justify-content: space-between; }
+[class*="st-key-card-"]:hover { border-color: var(--dv-accento); }
+.dv-ufficiale { color:#0B5CAD !important; font-weight:600; font-size:0.92rem; text-decoration:underline; }
+.dv-codice { color:var(--dv-secondario); font-size:0.85rem; margin:2px 0 8px; font-family:ui-monospace,Menlo,monospace; }
+.dv-card-testa { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+.dv-icona { width:44px; height:44px; border-radius:12px; background:var(--dv-sfondo); display:flex; align-items:center;
+  justify-content:center; font-size:1.4rem; flex-shrink:0; }
+.dv-card-titolo { font-size:1.15rem; font-weight:700; }
+.dv-card-riga { margin:2px 0; font-size:0.95rem; }
