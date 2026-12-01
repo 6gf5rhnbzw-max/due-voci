@@ -34,7 +34,7 @@ Demo per un hackathon (consegna 16:00, stop alle nuove funzioni alle 14:45). Il 
 | A – Sviluppo | `app.py`, `studi.py`, `scarica_studi.py`, `pages/` |
 | B – Lingua e contenuti | `data/frasi.json`, `data/frasi_chat.json`, `data/tappe.json`, `data/opzioni.json` |
 | C – Organizzarsi e UX | `organizza.py`, `data/centri.json`, `data/casi_demo.json`, `data/servizi.json`, `audio/` |
-| D – Consegna | `README.md`, `LICENSE`, documenti `.md`, configurazione dell'HF Space |
+| D – Consegna | `README.md`, `LICENSE`, documenti `.md`, repo GitHub pubblico |
 Se devi modificare un file di un altro ruolo, fallo con un commit piccolo e avvisa.
 
 ## Ordine di taglio (se alle 13:30 siamo in ritardo)

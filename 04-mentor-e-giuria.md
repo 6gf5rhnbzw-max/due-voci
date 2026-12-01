@@ -3,7 +3,7 @@
 ## Da chiedere ai mentor tecnici
 1. "Per una demo live, ci consigliate di chiamare ClinicalTrials.gov in diretta o di mostrare solo la copia salvata?"
 2. "La voce del browser (Web Speech) va bene in sala o meglio un file audio pre-registrato come riserva?"
-3. "Deploy su Hugging Face Spaces o demo solo in locale: cosa preferisce la giuria?"
+3. "Per la consegna bastano repo GitHub pubblico e video, o la giuria vuole anche una demo online?"
 
 ## Da chiedere agli esperti del settore (Lilly, clinici, farmacisti)
 1. "Per quale patologia il piano terapeutico di un centro specialistico è più comune e più faticoso da rinnovare? (vogliamo usarla nella demo)"

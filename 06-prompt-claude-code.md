@@ -45,8 +45,8 @@ Dopo ogni prompt: provate l'app, fate un commit piccolo e un push. Prima del mer
 **D1 · README**
 > Scrivi `README.md` in italiano: cos'è Due Voci, screenshot, come avviarla con uv, fonti dei dati, cosa è sintetico, limiti (rumeno non verificato da madrelingua, tempi d'attesa sintetici), licenza MIT, crediti al team.
 
-**D2 · Hugging Face Space**
-> Prepara il deploy su Hugging Face Spaces (SDK Streamlit): front-matter YAML nel README per lo Space (`sdk: streamlit`, `app_file: app.py`), `requirements.txt` compatibile, la copia `data/studi.json` inclusa. Spiegami i comandi per fare push sullo Space.
+**D2 · Repo pubblico**
+> Controlla che il repo GitHub pubblico contenga tutto il necessario per avviare la demo da zero (README, requirements.txt, data/studi.json, LICENSE) e che non ci siano file personali o dati veri.
 
 **D3 · Prova finale**
 > Fai una prova completa della demo seguendo la scaletta di 03-pitch-e-video.md: per ogni passaggio dimmi cosa funziona e cosa no, prima con la rete e poi senza (simula il fallimento dell'API). Non aggiungere funzioni nuove: correggi solo bug bloccanti.

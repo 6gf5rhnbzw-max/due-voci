@@ -83,7 +83,7 @@ Abbiamo scelto la psoriasi perché è una malattia cronica con terapie su piano 
 | Email al centro | Link `mailto:` con oggetto e testo già compilati |
 | Scheda per il genitore | HTML stampabile + **qrcode** (P2) |
 | Versionamento | **Git + GitHub** (`gh repo create`), licenza MIT |
-| Pubblicazione | **Hugging Face Spaces** (Streamlit) per il link pubblico; la demo dal vivo gira in locale sul Mac, anche offline |
+| Pubblicazione | **Repo GitHub pubblico** (codice, dati, documenti, licenza MIT); la demo dal vivo gira in locale sul Mac, anche offline |
 | Video | Registrazione schermo con ⌘+Shift+5 (QuickTime) |
 
 ### Struttura del repo
@@ -120,7 +120,7 @@ CLAUDE.md · README.md · LICENSE · requirements.txt
 | 13:30 | **Controllo**: se siamo in ritardo si taglia nell'ordine indicato sotto |
 | 13:30–14:45 | **P1/P2**: domande al medico + nota + email · distanza e mappa · servizi · scheda QR · audio di riserva |
 | 14:45 | Stop alle nuove funzioni. Prova completa senza rete sul Mac della demo |
-| 14:45–15:40 | README, Hugging Face Space, video, pitch provato 2 volte |
+| 14:45–15:40 | README, repo GitHub pubblico, video, pitch provato 2 volte |
 | 15:40–16:00 | Form di consegna |
 
 **Ordine di taglio se alle 13:30 siamo in ritardo:** 1) servizi di supporto · 2) scheda stampabile/QR · 3) mappa (resta la lista con i km) · 4) ultime domande al medico (ne bastano 4).
@@ -132,7 +132,7 @@ CLAUDE.md · README.md · LICENSE · requirements.txt
 | Rete assente o API lenta in sala | Timeout di 5 s → copia salvata con data → studi di esempio |
 | La voce del browser non parte | Audio di riserva già registrati |
 | Errori di traduzione | Solo frasi fisse; nessuna traduzione automatica; revisione IA dichiarata; verifica madrelingua prima del pilota |
-| Chat condivisa sull'HF Space | Dati solo sintetici, pulsante "Svuota la chat", avviso a schermo |
+| Chat su un file locale condiviso tra le 3 finestre | Dati solo sintetici, pulsante "Svuota la chat", avviso a schermo |
 | Percezione di consiglio clinico | Mai "sei idoneo", sempre "chiedete al medico"; disclaimer + 112 su ogni pagina |
 | Scope troppo ampio per il tempo | Ordine di taglio deciso in anticipo, controllo alle 13:30 |
 
