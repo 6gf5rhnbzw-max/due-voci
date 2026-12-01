@@ -10,7 +10,8 @@ def pulsante_ascolta(testo, lingua="ro-RO", n=0, etichetta="🔊 Ascultă / Asco
     components.html(
         f"""
         <button id="b{n}" aria-label="Ascolta / Ascultă"
-          style="font-size:18px;padding:8px 16px;border:2px solid #222;border-radius:8px;background:#fff;cursor:pointer">
+          style="font-family:system-ui,-apple-system,sans-serif;font-size:17px;font-weight:600;padding:8px 18px;
+                 border:1.5px solid #3D4F63;border-radius:999px;background:#fff;color:#1F2328;cursor:pointer">
           {etichetta}
         </button>
         <script>

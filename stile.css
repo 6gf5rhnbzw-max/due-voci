@@ -1,0 +1,76 @@
+/* Due Voci – stile ispirato ai servizi pubblici digitali: neutro, leggibile, essenziale. */
+:root {
+  --dv-testo: #1F2328;
+  --dv-secondario: #5B6573;
+  --dv-bordo: #DADDE1;
+  --dv-sfondo: #F3F4F6;
+  --dv-accento: #3D4F63;
+}
+.block-container { max-width: 1100px; padding-top: 3.2rem; }
+h1, h2, h3 { letter-spacing: -0.01em; color: var(--dv-testo); }
+
+/* Intestazione */
+.dv-header { display:flex; align-items:center; gap:14px; padding:18px 22px; border:1px solid var(--dv-bordo);
+  border-radius:14px; background:#fff; margin-bottom:14px; }
+.dv-logo { width:46px; height:46px; border-radius:12px; background:var(--dv-accento); color:#fff; display:flex;
+  align-items:center; justify-content:center; font-weight:700; font-size:20px; flex-shrink:0; }
+.dv-header h1 { font-size:1.7rem; margin:0; padding:0; }
+.dv-header p { margin:2px 0 0; color:var(--dv-secondario); font-size:0.98rem; }
+
+/* Schede (pannello profilo, studi, ecc.) */
+.st-key-profilo { background:var(--dv-sfondo); border-radius:14px; padding:14px 18px 4px; margin-bottom:8px; }
+
+/* Tab grandi, stile "passi" */
+.stTabs [role="tablist"] { gap:6px; border-bottom:1px solid var(--dv-bordo); flex-wrap:wrap; }
+.stTabs [role="tab"] { height:auto; padding:10px 16px; border-radius:10px 10px 0 0; }
+.stTabs [role="tab"] p { font-size:1.08rem !important; font-weight:600; }
+.stTabs [role="tab"][aria-selected="true"] { background:var(--dv-sfondo); }
+
+/* Etichette (chip) */
+.dv-chips { display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 8px; }
+.dv-chip { display:inline-block; padding:3px 10px; border-radius:999px; background:var(--dv-sfondo);
+  border:1px solid var(--dv-bordo); color:var(--dv-testo); font-size:0.85rem; }
+.dv-chip.forte { background:var(--dv-accento); color:#fff; border-color:var(--dv-accento); }
+
+/* Riquadro per il genitore (rumeno) */
+[class*="st-key-ro-"] { background:var(--dv-sfondo); border-left:4px solid var(--dv-accento);
+  border-radius:10px; padding:12px 16px; }
+.dv-etichetta { font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--dv-secondario);
+  font-weight:700; margin-bottom:4px; }
+.dv-grande { font-size:1.3rem; line-height:1.45; margin:0 0 6px; }
+
+/* Timeline del farmaco */
+.dv-timeline { display:flex; flex-wrap:wrap; gap:0; margin:8px 0 4px; }
+.dv-tappa { flex:1 1 130px; position:relative; padding:0 8px 10px; }
+.dv-tappa::before { content:""; position:absolute; top:15px; left:0; right:0; height:2px; background:var(--dv-bordo); }
+.dv-tappa:first-child::before { left:50%; } .dv-tappa:last-child::before { right:50%; }
+.dv-num { position:relative; width:32px; height:32px; margin:0 auto 6px; border-radius:50%; background:#fff;
+  border:2px solid var(--dv-bordo); display:flex; align-items:center; justify-content:center; font-weight:700;
+  color:var(--dv-secondario); }
+.dv-tappa.qui .dv-num { background:var(--dv-accento); border-color:var(--dv-accento); color:#fff; }
+.dv-tappa h4 { text-align:center; font-size:0.95rem; margin:0 0 2px; padding:0; }
+.dv-tappa p { text-align:center; font-size:0.82rem; color:var(--dv-secondario); margin:0; }
+.dv-tappa .ro { font-style:italic; margin-top:3px; }
+.dv-qui { text-align:center; font-size:0.78rem; font-weight:700; color:var(--dv-accento); margin-bottom:2px; }
+
+/* Semaforo */
+.dv-semaforo { display:flex; gap:16px; align-items:center; padding:16px 20px; border-radius:14px;
+  border:1px solid var(--dv-bordo); background:#fff; }
+.dv-luce { width:56px; height:56px; border-radius:50%; flex-shrink:0; }
+.dv-semaforo .titolo { font-size:1.4rem; font-weight:700; margin:0; }
+.dv-semaforo .sotto { color:var(--dv-secondario); margin:2px 0 0; }
+
+/* Nota informativa e piè di pagina */
+.dv-avviso { border:1px solid var(--dv-bordo); border-left:4px solid var(--dv-secondario); border-radius:10px;
+  padding:10px 14px; background:#fff; color:var(--dv-testo); font-size:0.95rem; }
+.dv-footer { margin-top:28px; padding:16px 20px; border-top:1px solid var(--dv-bordo); color:var(--dv-secondario);
+  font-size:0.9rem; }
+.dv-footer strong { color:var(--dv-testo); }
+
+@media (max-width: 640px) {
+  .dv-header h1 { font-size:1.35rem; }
+  .dv-tappa { flex:1 1 100%; display:flex; gap:10px; align-items:flex-start; padding:0 0 10px; }
+  .dv-tappa::before { display:none; }
+  .dv-tappa h4, .dv-tappa p, .dv-qui { text-align:left; }
+  .dv-num { margin:0; }
+}
