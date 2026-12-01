@@ -24,9 +24,14 @@ VISTE = {
 
 # ---------- dati ----------
 @st.cache_data
-def carica_frasi():
+def _carica_frasi(modificato):
+    # `modificato` fa parte della chiave della cache: se il file cambia, viene riletto.
     with open(FRASI, encoding="utf-8") as f:
         return json.load(f)
+
+
+def carica_frasi():
+    return _carica_frasi(FRASI.stat().st_mtime)
 
 
 def leggi_chat():

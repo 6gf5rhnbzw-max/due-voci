@@ -21,9 +21,14 @@ st.html(f"<style>{(BASE / 'stile.css').read_text(encoding='utf-8')}</style>")
 
 
 @st.cache_data
-def carica(nome):
+def _carica(nome, modificato):
+    # `modificato` fa parte della chiave della cache: se il file cambia, viene riletto.
     with open(DATI / nome, encoding="utf-8") as f:
         return json.load(f)
+
+
+def carica(nome):
+    return _carica(nome, (DATI / nome).stat().st_mtime)
 
 
 @st.cache_data(ttl=600, show_spinner="Cerco gli studi nel registro pubblico…")
