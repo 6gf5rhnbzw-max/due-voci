@@ -1,0 +1,16 @@
+{
+  "nota": "Agenda SINTETICA di Elena per la demo: giorni contati da oggi. Le medicine sono promemoria senza dosi ('come scritto nel piano terapeutico'). Owner: ruolo C.",
+  "visite": [
+    {"giorni": 2, "ora": "08:00", "it": "Esami del sangue", "ro": "Analize de sânge", "luogo": "Laboratorio analisi – Ospedale di Rieti (fittizio)", "icona": "🩸"},
+    {"giorni": 12, "ora": "10:30", "it": "Visita di controllo in dermatologia", "ro": "Vizită de control la dermatologie", "luogo": "centro", "icona": "🩺", "visita": true}
+  ],
+  "farmaci": [
+    {"it": "Crema per la pelle", "ro": "Cremă pentru piele", "quando_it": "la sera", "quando_ro": "seara", "ogni_giorni": 1, "inizio": 0, "icona": "🧴"},
+    {"it": "Iniezione della terapia", "ro": "Injecția terapiei", "quando_it": "al mattino", "quando_ro": "dimineața", "ogni_giorni": 14, "inizio": 3, "icona": "💉"}
+  ],
+  "tipi_visita": [
+    {"it": "Visita di rinnovo del piano terapeutico", "ro": "Vizită pentru reînnoirea planului terapeutic"},
+    {"it": "Visita di controllo", "ro": "Vizită de control"},
+    {"it": "Esami del sangue", "ro": "Analize de sânge"}
+  ]
+}

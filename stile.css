@@ -95,3 +95,16 @@ h1, h2, h3 { letter-spacing: -0.01em; color: var(--dv-testo); }
 .dv-ruolo-icona { width:64px; height:64px; border-radius:16px; background:var(--dv-sfondo); display:flex;
   align-items:center; justify-content:center; font-size:2rem; }
 .dv-ruolo-altra { color:var(--dv-secondario); margin:2px 0 8px; font-size:0.95rem; }
+
+/* Agenda del paziente */
+.dv-saluto { font-size:1.8rem; font-weight:700; margin:4px 0 0; }
+.dv-ev { display:flex; gap:14px; align-items:flex-start; padding:12px 14px; border:1px solid var(--dv-bordo);
+  border-radius:12px; background:#fff; margin-bottom:8px; }
+.dv-ev-data { width:54px; flex-shrink:0; text-align:center; background:var(--dv-sfondo); border-radius:10px; padding:6px 0; }
+.dv-ev-data b { display:block; font-size:1.4rem; line-height:1.1; }
+.dv-ev-data span { font-size:0.8rem; color:var(--dv-secondario); text-transform:uppercase; }
+.dv-ev-tit { font-size:1.15rem; font-weight:700; }
+.dv-ev-sub { color:var(--dv-testo); font-size:0.98rem; margin-top:2px; }
+.dv-ev-it { color:var(--dv-secondario); font-size:0.85rem; font-style:italic; margin-top:2px; }
+.dv-ev-nota { display:inline-block; margin-top:6px; padding:2px 10px; border-radius:999px; background:#FFF4D6;
+  border:1px solid #E0C36A; font-size:0.85rem; }

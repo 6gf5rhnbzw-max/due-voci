@@ -2,7 +2,7 @@
 # Avvio: uv run streamlit run app.py
 import html
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote
 
@@ -125,6 +125,20 @@ def dettagli_studio(s):
 
 U = F["ui"]
 SCELTE_BASE = {"patologia_idx": 0, "casa": "Rieti", "centro_idx": 0}
+AG = carica("agenda.json")
+PIANO = DATI / "piano_demo.json"  # ponte demo tra la vista di Andrei e quella di Elena (anche in un'altra finestra)
+
+
+def leggi_piano():
+    try:
+        return json.loads(PIANO.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def salva_piano(aggiornamenti):
+    piano = {**leggi_piano(), **aggiornamenti}
+    PIANO.write_text(json.dumps(piano, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def scelte():
@@ -208,28 +222,187 @@ if "ruolo" not in st.session_state:
 # =====================================================================
 # VISTA PAZIENTE (Elena): tutto in rumeno, testo grande, voce ovunque
 # =====================================================================
+def zi_ro(d):
+    return f"{U['zile'][d.weekday()]} {d.day} {U['luni'][d.month - 1]}"
+
+
+def eventi_agenda(piano, centro, scadenza, entro, colore, oggi, giorni=30):
+    """Tutti gli impegni dei prossimi `giorni` giorni, in ordine di data."""
+    fine = oggi + timedelta(days=giorni)
+    ev = []
+    for v in AG["visite"]:
+        luogo = centro["nome"] if v["luogo"] == "centro" else v["luogo"]
+        giorno = oggi + timedelta(days=v["giorni"])
+        giorno += timedelta(days=max(0, 7 - giorno.weekday())) if giorno.weekday() >= 5 else timedelta()  # niente weekend
+        ev.append({"data": giorno, "ora": v["ora"], "ro": v["ro"], "it": v["it"],
+                   "luogo": luogo, "icona": v["icona"], "visita": v.get("visita", False)})
+    for m in AG["farmaci"]:
+        if m["ogni_giorni"] > 1:
+            d = oggi + timedelta(days=m["inizio"])
+            while d <= fine:
+                ev.append({"data": d, "ora": m["quando_ro"], "ro": m["ro"], "it": m["it"], "luogo": "",
+                           "icona": m["icona"], "visita": False})
+                d += timedelta(days=m["ogni_giorni"])
+    if colore != "VERDE" and entro >= oggi:
+        ev.append({"data": entro, "ora": "", "ro": U["prenota_evento"]["ro"], "it": U["prenota_evento"]["it"],
+                   "luogo": "", "icona": "📌", "visita": False, "colore": COLORI_SEMAFORO[colore]})
+    ev.append({"data": scadenza, "ora": "", "ro": U["scadenza_evento"]["ro"], "it": U["scadenza_evento"]["it"],
+               "luogo": "", "icona": "⏳", "visita": False})
+    for x in piano.get("visite_extra", []):
+        ev.append({"data": date.fromisoformat(x["data"]), "ora": U["fasce"][x["fascia"]]["ro"],
+                   "ro": x["tipo_ro"], "it": x["tipo_it"], "luogo": x["centro"], "icona": "📨", "visita": True,
+                   "nota": U["richiesta"]["ro"]})
+    return sorted((x for x in ev if oggi <= x["data"] <= fine), key=lambda x: (x["data"], x["ora"]))
+
+
+def scheda_evento(x, oggi):
+    bordo = f"border-left:5px solid {x['colore']};" if x.get("colore") else ""
+    quando = U["oggi_breve"]["ro"] if x["data"] == oggi else U["zile"][x["data"].weekday()]
+    sotto = " · ".join(p for p in (quando, x["ora"], x["luogo"]) if p)
+    nota = f"<div class='dv-ev-nota'>{e(x['nota'])}</div>" if x.get("nota") else ""
+    return (f"<div class='dv-ev' style='{bordo}'><div class='dv-ev-data'><b>{x['data'].day}</b>"
+            f"<span>{e(U['luni'][x['data'].month - 1])}</span></div><div>"
+            f"<div class='dv-ev-tit'>{x['icona']} {e(x['ro'])}</div><div class='dv-ev-sub'>{e(sotto)}</div>"
+            f"<div class='dv-ev-it'>{e(x['it'])}</div>{nota}</div></div>")
+
+
+@st.dialog(U["prenota_titolo"]["ro"])
+def prenota_visita():
+    tipi = AG["tipi_visita"]
+    t = st.selectbox(U["tipo_visita"]["ro"], range(len(tipi)), format_func=lambda k: tipi[k]["ro"])
+    ci = st.selectbox(U["centro"]["ro"], range(len(centri)), index=scelte()["centro_idx"],
+                      format_func=lambda k: centri[k]["nome"])
+    d = st.date_input(U["data_pref"]["ro"], value=date.today() + timedelta(days=7), min_value=date.today(),
+                      format="DD/MM/YYYY")
+    f = st.radio(U["quando"]["ro"], [0, 1], format_func=lambda k: U["fasce"][k]["ro"], horizontal=True)
+    if st.button(U["prepara"]["ro"], type="primary", use_container_width=True):
+        extra = leggi_piano().get("visite_extra", [])
+        extra.append({"data": d.isoformat(), "fascia": f, "tipo_ro": tipi[t]["ro"], "tipo_it": tipi[t]["it"],
+                      "centro": centri[ci]["nome"]})
+        salva_piano({"visite_extra": extra})
+        st.session_state["prenotazione_ok"] = {"t": t, "ci": ci, "d": d.isoformat(), "f": f}
+    ok = st.session_state.get("prenotazione_ok")
+    if ok:
+        tipo, centro_p, giorno = tipi[ok["t"]], centri[ok["ci"]], date.fromisoformat(ok["d"])
+        st.success(U["richiesta_ok"]["ro"])
+        testo = {l: U["email_anteprima"][l].format(tipo=tipo[l].lower(), data=gg(giorno), fascia=U["fasce"][ok["f"]][l])
+                 for l in ("it", "ro")}
+        riquadro_ro("p-email", [testo["ro"]], opzioni["lingue_genitore"][0]["voce"])
+        etichetta(U["email_centro"]["ro"])
+        corpo = f"Gentile centro,\n\nsono Elena, paziente seguita presso di voi. {testo['it']}\n\nGrazie,\nElena"
+        st.info(corpo)
+        st.link_button(U["invia_email"]["ro"],
+                       f"mailto:{centro_p['email']}?subject={quote('Richiesta di visita – Elena')}&body={quote(corpo)}",
+                       use_container_width=True, type="primary")
+        if st.button(U["chiudi"]["ro"], use_container_width=True):
+            st.session_state.pop("prenotazione_ok", None)
+            st.rerun()
+
+
 def vista_paziente():
     intestazione("ro")
     bottone_cambia("ro")
     sc = scelte()
+    piano = leggi_piano()
     voce = opzioni["lingue_genitore"][0]["voce"]
-    patologie = opzioni["patologie"]
-    nomi_citta = list(citta.keys())
-    with st.container(key="profilo"):
-        c1, c2 = st.columns(2)
-        i = c1.selectbox(U["malattia"]["ro"], range(len(patologie)), index=sc["patologia_idx"],
-                         format_func=lambda k: patologie[k]["ro"], key="p_patologia")
-        casa = c2.selectbox(U["citta"]["ro"], nomi_citta, index=nomi_citta.index(sc["casa"]), key="p_casa")
-    st.session_state["scelte"] = {**sc, "patologia_idx": i, "casa": casa}
-    patologia, centro = patologie[i], centri[sc["centro_idx"]]
-    lat, lon = citta[casa]["lat"], citta[casa]["lon"]
+    oggi = date.today()
+    centro = centri[piano.get("centro_idx", sc["centro_idx"])]
+    if "scadenza" in piano:
+        scadenza, entro = date.fromisoformat(piano["scadenza"]), date.fromisoformat(piano["entro"])
+        colore = piano["colore"]
+    else:
+        scadenza = oggi + timedelta(days=centro["attesa_giorni"] - 10)
+        colore, _, _ = semaforo(scadenza, centro["attesa_giorni"])
+        entro = data_prenotazione(scadenza, centro["attesa_giorni"])
 
-    t1, t2, t3 = st.tabs([U["tab1"]["ro"], U["tab2"]["ro"], U["tab3"]["ro"]])
+    st.html(f"<p class='dv-saluto'>{e(U['buna']['ro'])} 👋</p>"
+            f"<p class='dv-grande'>{e(U['azi']['ro'].format(data=zi_ro(oggi)))}</p>")
+    if piano.get("aggiornato"):
+        st.caption(U["da_andrei"]["ro"].format(ora=piano["aggiornato"]))
 
-    # ---- 1. Studii clinice ----
-    tutti, fonte, quando = studi_in_cache(patologia["query"], lat, lon)
-    studi = [s for s in tutti if eta_anni(s["eta_max"]) is None or eta_anni(s["eta_max"]) >= 18]
+    t1, t2, t3 = st.tabs([U["p_tab_agenda"]["ro"], U["p_tab_visita"]["ro"], U["p_tab_studi"]["ro"]])
+    eventi = eventi_agenda(piano, centro, scadenza, entro, colore, oggi)
+    visite = [x for x in eventi if x["visita"]]
+
+    # ---- 1. Agenda mea ----
     with t1:
+        col_sx, col_dx = st.columns([3, 2], gap="large")
+        with col_dx:
+            with st.container(border=True):
+                st.markdown(f"**💊 {U['medicine_oggi']['ro']}**")
+                di_oggi = [m for m in AG["farmaci"]
+                           if (oggi - (oggi + timedelta(days=m["inizio"]))).days >= 0
+                           and (oggi - (oggi + timedelta(days=m["inizio"]))).days % m["ogni_giorni"] == 0]
+                if not di_oggi:
+                    st.write(U["nessun_farmaco"]["ro"])
+                for n, m in enumerate(di_oggi):
+                    st.checkbox(f"{m['icona']} {m['ro']} – {m['quando_ro']}", key=f"p-farmaco-{n}-{oggi}")
+                st.caption(U["farmaci_nota"]["ro"])
+            if st.button(f"➕ {U['prenota_bottone']['ro']}", type="primary", use_container_width=True, key="p-prenota"):
+                st.session_state.pop("prenotazione_ok", None)
+                prenota_visita()
+        with col_sx:
+            st.subheader(U["prossimi"]["ro"])
+            if eventi:
+                primo = eventi[0]
+                cosa = primo["ro"][0].lower() + primo["ro"][1:]
+                frase = U["prossimo"]["ro"].format(cosa=cosa, quando=zi_ro(primo["data"]).rstrip("."))
+                riquadro_ro("p-prossimo", [frase], voce, U["adesso"]["ro"])
+            st.html("".join(scheda_evento(x, oggi) for x in eventi[:10]))
+            if piano.get("visite_extra") and st.button(U["svuota"]["ro"], key="p-svuota"):
+                salva_piano({"visite_extra": []})
+                st.rerun()
+
+    # ---- 2. Pentru vizită ----
+    with t2:
+        if visite:
+            v = visite[0]
+            st.html(f"<div class='dv-etichetta'>{e(U['prossima_visita']['ro'])}</div>" + scheda_evento(v, oggi))
+            ics = crea_ics(v["ro"], v["data"], f"{v['it']} – {v['luogo']} – {v['ora']}")
+            st.download_button(f"📅 {U['ics_visita']['ro']}", ics, file_name="vizita.ics", mime="text/calendar")
+        else:
+            st.info(U["nessuna_visita"]["ro"])
+
+        col_a, col_b = st.columns(2, gap="large")
+        with col_a:
+            with st.container(border=True):
+                st.markdown(f"**📄 {U['cosa_portare']['ro']}**")
+                scelti = piano.get("documenti") or list(range(len(F["documenti"])))
+                for n in scelti:
+                    st.checkbox(F["documenti"][n]["ro"], key=f"p-porta-{n}")
+                st.caption(U["lista_andrei"]["ro"])
+        with col_b:
+            s = piano.get("studio")
+            if s:
+                sede = s["sedi"][0]
+                mn, mx = eta_leggibile(s["eta_min"]), eta_leggibile(s["eta_max"])
+                valori = {l: {"nct": s["nct"], "fase": FASE_BREVE[s["fase"]][0 if l == "it" else 1],
+                              "centro": sede["centro"], "km": sede["km"], "min": mn[l] if mn else "",
+                              "max": mx[l] if mx else ""} for l in ("it", "ro")}
+                cond = {"sempre": True, "eta": bool(mn and mx), "lontano": sede["km"] > 50, "lingua": True}
+                domande = [{l: d[l].format(**valori[l]) for l in ("it", "ro")} for d in F["domande"] if cond[d["quando"]]]
+            else:
+                domande = [{l: F["domande"][n][l] for l in ("it", "ro")} for n in (2, 5)]
+            domande.append(U["domanda_extra"])
+            riquadro_ro("p-domande", [f"{n}. {d['ro']}" for n, d in enumerate(domande, 1)]
+                        + [F["fine_domande"]["ro"]], voce, U["domande"]["ro"])
+        with st.container(border=True):
+            etichetta(U["mostra_medico"]["ro"])
+            st.markdown("\n".join(f"{n}. {d['it']}" for n, d in enumerate(domande, 1)))
+
+    # ---- 3. Studii clinice ----
+    with t3:
+        patologie = opzioni["patologie"]
+        nomi_citta = list(citta.keys())
+        with st.container(key="profilo"):
+            c1, c2 = st.columns(2)
+            i = c1.selectbox(U["malattia"]["ro"], range(len(patologie)), index=sc["patologia_idx"],
+                             format_func=lambda k: patologie[k]["ro"], key="p_patologia")
+            casa = c2.selectbox(U["citta"]["ro"], nomi_citta, index=nomi_citta.index(sc["casa"]), key="p_casa")
+        st.session_state["scelte"] = {**sc, "patologia_idx": i, "casa": casa}
+        patologia = patologie[i]
+        tutti, fonte, quando = studi_in_cache(patologia["query"], citta[casa]["lat"], citta[casa]["lon"])
+        studi = [s for s in tutti if eta_anni(s["eta_max"]) is None or eta_anni(s["eta_max"]) >= 18]
         if fonte == "copia":
             st.warning(U["copia"]["ro"].format(data=quando))
         elif fonte == "esempio":
@@ -256,66 +429,7 @@ def vista_paziente():
         st.html(f"<div class='dv-avviso'><strong>{e(F['box_393']['ro'])}</strong></div>")
         timeline("ro", U["sei_qui"])
 
-    # ---- 2. La medic ----
-    with t2:
-        if not studi:
-            st.info(U["nessuno_studio"]["ro"])
-        else:
-            k = st.selectbox(U["studio_medico"]["ro"], range(len(studi)), key="p_studio",
-                             format_func=lambda x: f"{studi[x]['nct']} · {FASE_BREVE[studi[x]['fase']][1]} · "
-                                                   f"{studi[x]['sedi'][0]['citta']} ({studi[x]['sedi'][0]['km']} km)")
-            s = studi[k]
-            sede = s["sedi"][0]
-            mn, mx = eta_leggibile(s["eta_min"]), eta_leggibile(s["eta_max"])
-            valori = {
-                l: {"nct": s["nct"], "fase": FASE_BREVE[s["fase"]][0 if l == "it" else 1], "centro": sede["centro"],
-                    "km": sede["km"], "min": mn[l] if mn else "", "max": mx[l] if mx else ""}
-                for l in ("it", "ro")
-            }
-            cond = {"sempre": True, "eta": bool(mn and mx), "lontano": sede["km"] > 50, "lingua": True}
-            domande = [d for d in F["domande"] if cond[d["quando"]]]
-            riquadro_ro("p-domande", [f"{n}. {d['ro'].format(**valori['ro'])}" for n, d in enumerate(domande, 1)]
-                        + [F["fine_domande"]["ro"]], voce, U["domande"]["ro"])
-            st.write("")
-            with st.container(border=True):
-                etichetta(U["mostra_medico"]["ro"])
-                st.markdown("\n".join(f"{n}. {d['it'].format(**valori['it'])}" for n, d in enumerate(domande, 1)))
-
-    # ---- 3. Reînnoirea planului ----
-    with t3:
-        giorni_caso = {U["caso_etichetta"]["ro"].format(colore=U["colori"][x["colore"]],
-                                                        n=centro["attesa_giorni"] + x["margine"],
-                                                        de=de_ro(centro["attesa_giorni"] + x["margine"])):
-                       centro["attesa_giorni"] + x["margine"] for x in casi}
-        caso = st.radio(U["caso"]["ro"], list(giorni_caso), horizontal=True, key="p_caso")
-        scadenza = date.today() + timedelta(days=giorni_caso[caso])
-        colore, margine, giorni = semaforo(scadenza, centro["attesa_giorni"])
-        entro = data_prenotazione(scadenza, centro["attesa_giorni"])
-        st.html(
-            f"<div class='dv-semaforo' role='status'><div class='dv-luce' style='background:{COLORI_SEMAFORO[colore]}'></div>"
-            f"<div><p class='titolo'>{e(F['semaforo'][colore]['ro'])}</p>"
-            f"<p class='sotto'>{e(F['semaforo'][colore]['it'])}</p></div></div>"
-        )
-        m1, m2, m3 = st.columns(3)
-        m1.metric(U["giorni_scadenza"]["ro"], giorni)
-        m2.metric(U["attesa"]["ro"], centro["attesa_giorni"])
-        m3.metric(U["entro"]["ro"], gg(entro))
-        st.caption(U["sintetico"]["ro"])
-        riquadro_ro("p-scheda", [F["semaforo"][colore]["ro"], F["scadenza"]["ro"].format(data=gg(scadenza)),
-                                 F["prenota_entro"]["ro"].format(data=gg(entro))], voce)
-        st.write("")
-        with st.container(border=True):
-            st.markdown(f"**📄 {U['documenti']['ro']}**")
-            for n, d in enumerate(F["documenti"]):
-                st.checkbox(d["ro"], key=f"p-doc{n}")
-        ics = crea_ics(F["prenota_entro"]["ro"].format(data=gg(entro)), entro,
-                       F["scadenza"]["ro"].format(data=gg(scadenza)))
-        st.download_button(f"📅 {U['calendario']['ro']}", ics, file_name="reinnoire-plan-terapeutic.ics",
-                           mime="text/calendar", use_container_width=True, type="primary")
-        st.caption(U["andrei"]["ro"])
-
     piede("ro")
-
 
 if st.session_state["ruolo"] == "paziente":
     vista_paziente()
@@ -409,6 +523,7 @@ with tab_orientarsi:
                                                f"{studi[x]['sedi'][0]['citta']} ({studi[x]['sedi'][0]['km']} km)")
         s = studi[k]
         sede = s["sedi"][0]
+        st.session_state["studio_scelto"] = {x: s[x] for x in ("nct", "fase", "eta_min", "eta_max", "link")} | {"sedi": [sede]}
 
         st.subheader("Dove si trova")
         col_tab, col_map = st.columns([2, 3], gap="large")
@@ -457,6 +572,7 @@ with tab_orientarsi:
 # =====================================================================
 with tab_organizzarsi:
     st.subheader("Rinnovo del piano terapeutico")
+    st.caption("🔗 " + U["sincronizza"]["it"])
     # I casi demo partono dall'attesa del centro scelto, così il colore corrisponde sempre al nome.
     giorni_caso = {f"{x['colore']} – scade tra {centro['attesa_giorni'] + x['margine']} giorni":
                    centro["attesa_giorni"] + x["margine"] for x in casi}
@@ -524,4 +640,14 @@ with tab_organizzarsi:
     ], voce_ro)
 
 # ---------- piè di pagina (su ogni pagina) ----------
+# Le scelte di Andrei diventano l'agenda di Elena.
+salva_piano({
+    "aggiornato": datetime.now().strftime("%H:%M"),
+    "centro_idx": c,
+    "scadenza": scadenza.isoformat(),
+    "entro": entro.isoformat(),
+    "colore": colore,
+    "documenti": [n for n in range(len(F["documenti"])) if st.session_state.get(f"doc{n}")],
+    "studio": st.session_state.get("studio_scelto"),
+})
 piede("it")

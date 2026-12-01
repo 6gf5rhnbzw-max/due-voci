@@ -343,6 +343,183 @@
     "nota_demo": {
       "it": "Demo con dati sintetici e open data (ClinicalTrials.gov). Le frasi in rumeno sono una revisione IA, da verificare con una persona madrelingua. Nessun dato viene salvato.",
       "ro": "Demonstrație cu date fictive și date publice (ClinicalTrials.gov). Frazele în română sunt revizuite de IA și trebuie verificate de un vorbitor nativ. Nu se salvează nicio dată."
+    },
+    "buna": {
+      "it": "Buongiorno, Elena",
+      "ro": "Bună ziua, Elena"
+    },
+    "azi": {
+      "it": "Oggi è {data}",
+      "ro": "Astăzi este {data}"
+    },
+    "da_andrei": {
+      "it": "Agenda preparata da Andrei · aggiornata alle {ora}",
+      "ro": "Agendă pregătită de Andrei · actualizată la ora {ora}"
+    },
+    "p_tab_agenda": {
+      "it": "① La mia agenda",
+      "ro": "① Agenda mea"
+    },
+    "p_tab_visita": {
+      "it": "② Per la visita",
+      "ro": "② Pentru vizită"
+    },
+    "p_tab_studi": {
+      "it": "③ Studi clinici",
+      "ro": "③ Studii clinice"
+    },
+    "medicine_oggi": {
+      "it": "Medicine di oggi",
+      "ro": "Medicamentele de azi"
+    },
+    "nessun_farmaco": {
+      "it": "Oggi nessuna medicina in agenda.",
+      "ro": "Astăzi nu aveți medicamente în agendă."
+    },
+    "farmaci_nota": {
+      "it": "Come scritto dal medico nel piano terapeutico. Non cambiate nulla senza parlarne con il medico.",
+      "ro": "Așa cum a scris medicul în planul terapeutic. Nu schimbați nimic fără să vorbiți cu medicul."
+    },
+    "prossimi": {
+      "it": "Nei prossimi giorni",
+      "ro": "În zilele următoare"
+    },
+    "prossimo": {
+      "it": "Il prossimo impegno: {cosa}, {quando}.",
+      "ro": "Următorul lucru de făcut: {cosa}, {quando}."
+    },
+    "scadenza_evento": {
+      "it": "Scade il piano terapeutico",
+      "ro": "Expiră planul terapeutic"
+    },
+    "prenota_evento": {
+      "it": "Prenotare il rinnovo del piano (lo fa Andrei)",
+      "ro": "Programarea reînnoirii planului (se ocupă Andrei)"
+    },
+    "richiesta": {
+      "it": "Richiesta inviata: aspettate la conferma",
+      "ro": "Cerere trimisă: așteptați confirmarea"
+    },
+    "prenota_bottone": {
+      "it": "Prenoto da solo una visita",
+      "ro": "Programez singur(ă) o vizită"
+    },
+    "prenota_titolo": {
+      "it": "Prenotare una visita",
+      "ro": "Programați o vizită"
+    },
+    "tipo_visita": {
+      "it": "Tipo di visita",
+      "ro": "Tipul vizitei"
+    },
+    "centro": {
+      "it": "Centro",
+      "ro": "Centrul"
+    },
+    "data_pref": {
+      "it": "Data preferita",
+      "ro": "Data preferată"
+    },
+    "quando": {
+      "it": "Quando",
+      "ro": "Când"
+    },
+    "fasce": [
+      {
+        "it": "di mattina",
+        "ro": "dimineața"
+      },
+      {
+        "it": "di pomeriggio",
+        "ro": "după-amiaza"
+      }
+    ],
+    "prepara": {
+      "it": "Prepara la richiesta",
+      "ro": "Pregătiți cererea"
+    },
+    "richiesta_ok": {
+      "it": "Richiesta salvata nella vostra agenda. Ora inviate l'email al centro.",
+      "ro": "Cererea a fost salvată în agenda dumneavoastră. Acum trimiteți e-mailul centrului."
+    },
+    "email_centro": {
+      "it": "Il centro riceverà questo testo in italiano:",
+      "ro": "Centrul va primi acest text în italiană:"
+    },
+    "email_anteprima": {
+      "it": "Vorrei prenotare: {tipo}, se possibile il {data} {fascia}. Parlo rumeno: posso avere un mediatore linguistico?",
+      "ro": "Aș dori să programez: {tipo}, dacă este posibil pe {data}, {fascia}. Vorbesc română: pot avea un mediator lingvistic?"
+    },
+    "invia_email": {
+      "it": "Invia l'email al centro",
+      "ro": "Trimiteți e-mailul centrului"
+    },
+    "chiudi": {
+      "it": "Chiudi",
+      "ro": "Închideți"
+    },
+    "prossima_visita": {
+      "it": "La prossima visita",
+      "ro": "Următoarea vizită"
+    },
+    "cosa_portare": {
+      "it": "Cosa portare",
+      "ro": "Ce să aduceți"
+    },
+    "lista_andrei": {
+      "it": "Lista preparata da Andrei.",
+      "ro": "Listă pregătită de Andrei."
+    },
+    "ics_visita": {
+      "it": "Aggiungi la visita al calendario",
+      "ro": "Adăugați vizita în calendar"
+    },
+    "nessuna_visita": {
+      "it": "Nessuna visita in agenda.",
+      "ro": "Nu aveți nicio vizită în agendă."
+    },
+    "domanda_extra": {
+      "it": "Quando devo tornare per il prossimo controllo?",
+      "ro": "Când trebuie să revin la următorul control?"
+    },
+    "zile": [
+      "luni",
+      "marți",
+      "miercuri",
+      "joi",
+      "vineri",
+      "sâmbătă",
+      "duminică"
+    ],
+    "luni": [
+      "ian.",
+      "feb.",
+      "mar.",
+      "apr.",
+      "mai",
+      "iun.",
+      "iul.",
+      "aug.",
+      "sept.",
+      "oct.",
+      "nov.",
+      "dec."
+    ],
+    "sincronizza": {
+      "it": "Le scelte di questa pagina compaiono nell'agenda di Elena.",
+      "ro": "Alegerile din această pagină apar în agenda Elenei."
+    },
+    "oggi_breve": {
+      "it": "oggi",
+      "ro": "azi"
+    },
+    "adesso": {
+      "it": "Adesso",
+      "ro": "Acum"
+    },
+    "svuota": {
+      "it": "Cancella le richieste (solo demo)",
+      "ro": "Ștergeți cererile (doar demo)"
     }
   }
 }
