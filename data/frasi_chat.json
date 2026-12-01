@@ -66,5 +66,85 @@
   "avvisi": {
     "libero_it": "Messaggio scritto liberamente: non viene tradotto.",
     "libero_ro": "Mesaj scris liber, în italiană: nu este tradus. Rugați-l pe Andrei sau pe un mediator să vă explice."
+  },
+  "ui": {
+    "titolo": {
+      "it": "Chat con il centro",
+      "ro": "Chat cu centrul"
+    },
+    "sottotitolo": {
+      "it": "Andrei scrive al centro in italiano, il centro risponde con un clic, Elena legge tutto in rumeno e lo può ascoltare.",
+      "ro": "Andrei scrie centrului în italiană, centrul răspunde cu un clic, iar Elena citește totul în română și poate asculta."
+    },
+    "chi": {
+      "it": "Chi sta usando la chat?",
+      "ro": "Cine folosește chatul?"
+    },
+    "viste": {
+      "caregiver": "🧑 Andrei · caregiver",
+      "medico": "🩺 Centro · medico o infermiere",
+      "paziente": "🧓 Elena · pacienta"
+    },
+    "scrivi": {
+      "caregiver": "Scrivi al centro",
+      "medico": "Rispondi ad Andrei ed Elena"
+    },
+    "pronti": {
+      "it": "Messaggi pronti: toccane uno per inviarlo. Elena lo leggerà in rumeno con frasi fisse.",
+      "ro": ""
+    },
+    "data": {
+      "it": "Data da inserire nei messaggi",
+      "ro": "Data"
+    },
+    "libero": {
+      "it": "Scrivere un messaggio libero (solo in italiano, non viene tradotto)",
+      "ro": ""
+    },
+    "invia": {
+      "it": "Invia",
+      "ro": "Trimite"
+    },
+    "vuoto": {
+      "it": "Ancora nessun messaggio.",
+      "ro": "Încă nu există mesaje."
+    },
+    "aggiorna": {
+      "it": "Aggiorna",
+      "ro": "Actualizează"
+    },
+    "elena_legge": {
+      "it": "Elena legge:",
+      "ro": "Elena citește:"
+    },
+    "tu": {
+      "it": "Tu",
+      "ro": "Dumneavoastră"
+    },
+    "elena_intro": {
+      "it": "I messaggi del centro e di Andrei, in rumeno.",
+      "ro": "Mesajele de la centru și de la Andrei, în română."
+    },
+    "avviso": {
+      "it": "Chat dimostrativa con dati sintetici: i messaggi restano su questo computer. Non usarla per le urgenze: chiama il 112. Le decisioni sulla cura le prende solo il medico.",
+      "ro": "Chat demonstrativ cu date fictive. Pentru urgențe sunați la 112. Deciziile despre tratament le ia doar medicul."
+    },
+    "svuota": {
+      "it": "Svuota la chat (solo demo)",
+      "ro": ""
+    },
+    "scheda_paziente": {
+      "it": "Scheda della paziente",
+      "ro": ""
+    },
+    "nomi_brevi": {
+      "caregiver": "Andrei",
+      "medico": "Centro",
+      "paziente": "Elena"
+    }
+  },
+  "nomi_ro": {
+    "caregiver": "Andrei (fiul dumneavoastră)",
+    "medico": "Centrul din Roma – medic sau asistentă (fictiv)"
   }
 }
