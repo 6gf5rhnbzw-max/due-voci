@@ -1,0 +1,9 @@
+{
+  "nota": "Centri prescrittori SINTETICI (nomi ed email fittizi), tempi d'attesa inventati per la demo. Owner: ruolo C.",
+  "centri": [
+    {"id": "roma-nord", "nome": "Ambulatorio di Dermatologia – Ospedale Roma Nord (fittizio)", "citta": "Roma", "lat": 41.9330, "lon": 12.4680, "email": "prenotazioni.dermatologia@ospedale-roma-nord.example", "attesa_giorni": 30},
+    {"id": "roma-est", "nome": "Centro Psoriasi – Policlinico Roma Est (fittizio)", "citta": "Roma", "lat": 41.9040, "lon": 12.5160, "email": "centro.psoriasi@policlinico-roma-est.example", "attesa_giorni": 45},
+    {"id": "roma-sud", "nome": "Dermatologia – Ospedale Roma Sud (fittizio)", "citta": "Roma", "lat": 41.8500, "lon": 12.4900, "email": "cup.dermatologia@ospedale-roma-sud.example", "attesa_giorni": 21},
+    {"id": "rieti", "nome": "Ambulatorio di Dermatologia – Ospedale di Rieti (fittizio)", "citta": "Rieti", "lat": 42.4030, "lon": 12.8560, "email": "dermatologia@ospedale-rieti.example", "attesa_giorni": 60}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "nota": "Tre casi demo con dati sintetici: i giorni alla scadenza si contano da oggi. Owner: ruolo C.",
+  "casi": [
+    {"nome": "Rosso – scade tra 20 giorni", "giorni_alla_scadenza": 20, "centro": "roma-nord"},
+    {"nome": "Giallo – scade tra 40 giorni", "giorni_alla_scadenza": 40, "centro": "roma-nord"},
+    {"nome": "Verde – scade tra 90 giorni", "giorni_alla_scadenza": 90, "centro": "roma-nord"}
+  ]
+}

@@ -1,0 +1,29 @@
+# Due Voci – pulsante "Ascolta" con la sintesi vocale del browser (Web Speech).
+import json
+
+import streamlit.components.v1 as components
+
+
+def pulsante_ascolta(testo, lingua="ro-RO", n=0, etichetta="🔊 Ascultă / Ascolta"):
+    """Legge `testo` ad alta voce nel browser. `n` rende unico l'id del pulsante."""
+    testo_js = json.dumps(testo)
+    components.html(
+        f"""
+        <button id="b{n}" aria-label="Ascolta / Ascultă"
+          style="font-size:18px;padding:8px 16px;border:2px solid #222;border-radius:8px;background:#fff;cursor:pointer">
+          {etichetta}
+        </button>
+        <script>
+          document.getElementById("b{n}").onclick = function () {{
+            var u = new SpeechSynthesisUtterance({testo_js});
+            u.lang = "{lingua}";
+            u.rate = 0.9;
+            var v = window.speechSynthesis.getVoices().find(function (x) {{ return x.lang.replace("_", "-") === "{lingua}"; }});
+            if (v) {{ u.voice = v; }}
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(u);
+          }};
+        </script>
+        """,
+        height=55,
+    )

@@ -1,0 +1,12 @@
+{
+  "nota": "Il viaggio di un farmaco, IT/RO. Owner: ruolo B.",
+  "tappe": [
+    {"nome": {"it": "Ricerca", "ro": "Cercetare"}, "it": "Gli scienziati cercano una nuova molecola.", "ro": "Oamenii de știință caută o moleculă nouă."},
+    {"nome": {"it": "Studi clinici", "ro": "Studii clinice"}, "it": "Il farmaco si prova sulle persone, in 3 fasi.", "ro": "Medicamentul este testat pe oameni, în 3 faze."},
+    {"nome": {"it": "EMA", "ro": "EMA"}, "it": "L'Agenzia europea controlla che sia sicuro ed efficace.", "ro": "Agenția Europeană verifică dacă este sigur și eficient."},
+    {"nome": {"it": "AIFA", "ro": "AIFA"}, "it": "L'Agenzia italiana decide prezzo e rimborso.", "ro": "Agenția Italiană stabilește prețul și compensarea."},
+    {"nome": {"it": "Regione", "ro": "Regiunea"}, "it": "La Regione indica i centri che possono prescriverlo.", "ro": "Regiunea stabilește centrele care îl pot prescrie."},
+    {"nome": {"it": "Piano terapeutico", "ro": "Planul terapeutic"}, "it": "Lo specialista di un centro autorizzato lo prescrive.", "ro": "Specialistul unui centru autorizat îl prescrie.", "qui": true},
+    {"nome": {"it": "Farmacia", "ro": "Farmacia"}, "it": "Il farmaco si ritira in farmacia (ospedaliera o sul territorio).", "ro": "Medicamentul se ridică de la farmacie (a spitalului sau din oraș)."}
+  ]
+}

@@ -7,7 +7,6 @@ from datetime import date, datetime
 from pathlib import Path
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 BASE = Path(__file__).resolve().parent.parent
 FRASI = BASE / "data" / "frasi_chat.json"
@@ -58,26 +57,7 @@ def aggiungi(autore, it, ro, libero=False):
 
 
 # ---------- voce ----------
-def pulsante_ascolta(testo, lingua, n):
-    testo_js = json.dumps(testo)
-    components.html(
-        f"""
-        <button id="b{n}" aria-label="Ascolta il messaggio / Ascultă mesajul"
-          style="font-size:18px;padding:8px 16px;border:2px solid #222;border-radius:8px;background:#fff;cursor:pointer">
-          🔊 Ascultă / Ascolta
-        </button>
-        <script>
-          document.getElementById("b{n}").onclick = function () {{
-            var u = new SpeechSynthesisUtterance({testo_js});
-            u.lang = "{lingua}";
-            u.rate = 0.9;
-            window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(u);
-          }};
-        </script>
-        """,
-        height=55,
-    )
+from voce import pulsante_ascolta  # noqa: E402  (modulo condiviso in voce.py)
 
 
 # ---------- messaggi ----------
