@@ -38,7 +38,12 @@ def eta_leggibile(testo):
         return {"it": testo, "ro": testo}
     unita = parti[1].lower().rstrip("s") if len(parti) > 1 else "year"
     it1, itn, ro1, ron = _UNITA.get(unita, _UNITA["year"])
-    return {"it": f"{n} {it1 if n == 1 else itn}", "ro": f"{n} {ro1 if n == 1 else ron}"}
+    return {"it": f"{n} {it1 if n == 1 else itn}", "ro": f"{n} {ro1 if n == 1 else de_ro(n) + ron}"}
+
+
+def de_ro(n):
+    """In rumeno dopo 20 e oltre (ultime due cifre 00 o >= 20) serve "de": 40 de ani, 101 ani."""
+    return "de " if n >= 20 and (n % 100 == 0 or n % 100 >= 20) else ""
 
 
 def eta_anni(testo):

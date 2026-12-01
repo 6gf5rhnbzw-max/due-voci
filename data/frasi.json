@@ -2,58 +2,347 @@
   "nota": "Frasi fisse IT/RO. Rumeno in registro formale (dumneavoastră), revisione IA in due passaggi. Owner: ruolo B.",
   "verificata_da": "revisione IA – da verificare con madrelingua",
   "fasi": {
-    "PHASE1": {"it": "Fase 1: si prova il farmaco su poche persone per capire se è sicuro.", "ro": "Faza 1: medicamentul este testat pe puține persoane, pentru a vedea dacă este sigur."},
-    "PHASE2": {"it": "Fase 2: si prova su un gruppo più grande per capire se funziona.", "ro": "Faza 2: este testat pe un grup mai mare, pentru a vedea dacă funcționează."},
-    "PHASE3": {"it": "Fase 3: il nuovo farmaco si confronta con le cure già in uso, su molte persone, prima della richiesta di approvazione.", "ro": "Faza 3: noul medicament este comparat cu tratamentele existente, pe multe persoane, înainte de cererea de aprobare."},
-    "PHASE4": {"it": "Fase 4: il farmaco è già approvato e si continua a controllarlo nella vita di tutti i giorni.", "ro": "Faza 4: medicamentul este deja aprobat și este urmărit în continuare în viața de zi cu zi."},
-    "NA": {"it": "Studio senza fase: non prova un nuovo farmaco, ma per esempio un dispositivo, un esame o un modo di curare.", "ro": "Studiu fără fază: nu testează un medicament nou, ci, de exemplu, un dispozitiv, o analiză sau un mod de tratament."},
-    "OSSERVAZIONALE": {"it": "Studio osservazionale: si osserva come vanno le cure, senza cambiare la terapia.", "ro": "Studiu observațional: se urmărește cum decurge tratamentul, fără a schimba terapia."}
+    "PHASE1": {
+      "it": "Fase 1: si prova il farmaco su poche persone per capire se è sicuro.",
+      "ro": "Faza 1: medicamentul este testat pe puține persoane, pentru a vedea dacă este sigur."
+    },
+    "PHASE2": {
+      "it": "Fase 2: si prova su un gruppo più grande per capire se funziona.",
+      "ro": "Faza 2: este testat pe un grup mai mare, pentru a vedea dacă funcționează."
+    },
+    "PHASE3": {
+      "it": "Fase 3: il nuovo farmaco si confronta con le cure già in uso, su molte persone, prima della richiesta di approvazione.",
+      "ro": "Faza 3: noul medicament este comparat cu tratamentele existente, pe multe persoane, înainte de cererea de aprobare."
+    },
+    "PHASE4": {
+      "it": "Fase 4: il farmaco è già approvato e si continua a controllarlo nella vita di tutti i giorni.",
+      "ro": "Faza 4: medicamentul este deja aprobat și este urmărit în continuare în viața de zi cu zi."
+    },
+    "NA": {
+      "it": "Studio senza fase: non prova un nuovo farmaco, ma per esempio un dispositivo, un esame o un modo di curare.",
+      "ro": "Studiu fără fază: nu testează un medicament nou, ci, de exemplu, un dispozitiv, o analiză sau un mod de tratament."
+    },
+    "OSSERVAZIONALE": {
+      "it": "Studio osservazionale: si osserva come vanno le cure, senza cambiare la terapia.",
+      "ro": "Studiu observațional: se urmărește cum decurge tratamentul, fără a schimba terapia."
+    }
   },
   "stato": {
-    "RECRUITING": {"it": "Lo studio sta cercando partecipanti adesso.", "ro": "Studiul caută participanți acum."}
+    "RECRUITING": {
+      "it": "Lo studio sta cercando partecipanti adesso.",
+      "ro": "Studiul caută participanți acum."
+    }
   },
-  "testo_originale": {"it": "Testo originale del registro: chiedete al medico di spiegarvelo.", "ro": "Textul original din registru: rugați-l pe medic să vi-l explice."},
+  "testo_originale": {
+    "it": "Testo originale del registro: chiedete al medico di spiegarvelo.",
+    "ro": "Textul original din registru: rugați-l pe medic să vi-l explice."
+  },
   "eta": {
-    "tra": {"it": "Per persone tra {min} e {max}", "ro": "Pentru persoane între {min} și {max}"},
-    "da": {"it": "Per persone da {min} in su", "ro": "Pentru persoane de la {min} în sus"},
-    "fino": {"it": "Per persone fino a {max}", "ro": "Pentru persoane până la {max}"},
-    "tutte": {"it": "Nessun limite d'età indicato", "ro": "Nu este indicată o limită de vârstă"}
+    "tra": {
+      "it": "Per persone tra {min} e {max}",
+      "ro": "Pentru persoane între {min} și {max}"
+    },
+    "da": {
+      "it": "Per persone da {min} in su",
+      "ro": "Pentru persoane de la {min} în sus"
+    },
+    "fino": {
+      "it": "Per persone fino a {max}",
+      "ro": "Pentru persoane până la {max}"
+    },
+    "tutte": {
+      "it": "Nessun limite d'età indicato",
+      "ro": "Nu este indicată o limită de vârstă"
+    }
   },
-  "sede": {"it": "Sede più vicina: {centro}, {citta} – {km} km da casa", "ro": "Cel mai apropiat centru: {centro}, {citta} – la {km} km de casă"},
+  "sede": {
+    "it": "Sede più vicina: {centro}, {citta} – {km} km da casa",
+    "ro": "Cel mai apropiat centru: {centro}, {citta} – la {km} km de casă"
+  },
   "domande": [
-    {"quando": "sempre", "it": "Lo studio {nct} ({fase}) potrebbe essere adatto nel mio caso?", "ro": "Studiul {nct} ({fase}) ar putea fi potrivit în cazul meu?"},
-    {"quando": "eta", "it": "Lo studio è per persone tra {min} e {max}: vale anche per me?", "ro": "Studiul este pentru persoane între {min} și {max}: se aplică și în cazul meu?"},
-    {"quando": "sempre", "it": "Cosa cambierebbe rispetto alla cura che faccio adesso?", "ro": "Ce s-ar schimba față de tratamentul pe care îl urmez acum?"},
-    {"quando": "sempre", "it": "Quante volte dovrei andare al centro {centro}, a {km} km da casa?", "ro": "De câte ori ar trebui să merg la centrul {centro}, la {km} km de casă?"},
-    {"quando": "lontano", "it": "Le spese di viaggio sono rimborsate?", "ro": "Cheltuielile de călătorie sunt decontate?"},
-    {"quando": "lingua", "it": "Posso avere un mediatore linguistico durante le visite?", "ro": "Pot avea un mediator lingvistic în timpul vizitelor?"},
-    {"quando": "sempre", "it": "Posso ritirarmi dallo studio quando voglio?", "ro": "Mă pot retrage din studiu oricând doresc?"}
+    {
+      "quando": "sempre",
+      "it": "Lo studio {nct} ({fase}) potrebbe essere adatto nel mio caso?",
+      "ro": "Studiul {nct} ({fase}) ar putea fi potrivit în cazul meu?"
+    },
+    {
+      "quando": "eta",
+      "it": "Lo studio è per persone tra {min} e {max}: vale anche per me?",
+      "ro": "Studiul este pentru persoane între {min} și {max}: se aplică și în cazul meu?"
+    },
+    {
+      "quando": "sempre",
+      "it": "Cosa cambierebbe rispetto alla cura che faccio adesso?",
+      "ro": "Ce s-ar schimba față de tratamentul pe care îl urmez acum?"
+    },
+    {
+      "quando": "sempre",
+      "it": "Quante volte dovrei andare al centro {centro}, a {km} km da casa?",
+      "ro": "De câte ori ar trebui să merg la centrul {centro}, la {km} km de casă?"
+    },
+    {
+      "quando": "lontano",
+      "it": "Le spese di viaggio sono rimborsate?",
+      "ro": "Cheltuielile de călătorie sunt decontate?"
+    },
+    {
+      "quando": "lingua",
+      "it": "Posso avere un mediatore linguistico durante le visite?",
+      "ro": "Pot avea un mediator lingvistic în timpul vizitelor?"
+    },
+    {
+      "quando": "sempre",
+      "it": "Posso ritirarmi dallo studio quando voglio?",
+      "ro": "Mă pot retrage din studiu oricând doresc?"
+    }
   ],
-  "fine_domande": {"it": "Solo il medico può dire se uno studio è adatto a voi.", "ro": "Doar medicul vă poate spune dacă un studiu este potrivit pentru dumneavoastră."},
-  "semaforo": {
-    "ROSSO": {"it": "ROSSO: prenotate subito il rinnovo.", "ro": "ROȘU: programați imediat reînnoirea."},
-    "GIALLO": {"it": "GIALLO: prenotate il rinnovo entro pochi giorni.", "ro": "GALBEN: programați reînnoirea în următoarele zile."},
-    "VERDE": {"it": "VERDE: c'è tempo, ma segnate la data.", "ro": "VERDE: aveți timp, dar notați data."}
+  "fine_domande": {
+    "it": "Solo il medico può dire se uno studio è adatto a voi.",
+    "ro": "Doar medicul vă poate spune dacă un studiu este potrivit pentru dumneavoastră."
   },
-  "scadenza": {"it": "Il piano terapeutico scade il {data}.", "ro": "Planul terapeutic expiră pe {data}."},
-  "prenota_entro": {"it": "Prenotate entro il {data}.", "ro": "Programați-vă până pe {data}."},
+  "semaforo": {
+    "ROSSO": {
+      "it": "ROSSO: prenotate subito il rinnovo.",
+      "ro": "ROȘU: programați imediat reînnoirea."
+    },
+    "GIALLO": {
+      "it": "GIALLO: prenotate il rinnovo entro pochi giorni.",
+      "ro": "GALBEN: programați reînnoirea în următoarele zile."
+    },
+    "VERDE": {
+      "it": "VERDE: c'è tempo, ma segnate la data.",
+      "ro": "VERDE: aveți timp, dar notați data."
+    }
+  },
+  "scadenza": {
+    "it": "Il piano terapeutico scade il {data}.",
+    "ro": "Planul terapeutic expiră pe {data}."
+  },
+  "prenota_entro": {
+    "it": "Prenotate entro il {data}.",
+    "ro": "Programați-vă până pe {data}."
+  },
   "documenti": [
-    {"it": "Piano terapeutico in scadenza", "ro": "Planul terapeutic care expiră"},
-    {"it": "Tessera sanitaria", "ro": "Tessera sanitaria (cardul de sănătate)"},
-    {"it": "Documento d'identità", "ro": "Actul de identitate"},
-    {"it": "Elenco dei farmaci che prende adesso", "ro": "Lista medicamentelor pe care le luați acum"},
-    {"it": "Ultimi esami del sangue e referti", "ro": "Ultimele analize de sânge și rezultate medicale"},
-    {"it": "Impegnativa del medico di famiglia, se il centro la chiede", "ro": "Trimiterea de la medicul de familie, dacă centrul o cere"}
+    {
+      "it": "Piano terapeutico in scadenza",
+      "ro": "Planul terapeutic care expiră"
+    },
+    {
+      "it": "Tessera sanitaria",
+      "ro": "Tessera sanitaria (cardul de sănătate)"
+    },
+    {
+      "it": "Documento d'identità",
+      "ro": "Actul de identitate"
+    },
+    {
+      "it": "Elenco dei farmaci che prende adesso",
+      "ro": "Lista medicamentelor pe care le luați acum"
+    },
+    {
+      "it": "Ultimi esami del sangue e referti",
+      "ro": "Ultimele analize de sânge și rezultate medicale"
+    },
+    {
+      "it": "Impegnativa del medico di famiglia, se il centro la chiede",
+      "ro": "Trimiterea de la medicul de familie, dacă centrul o cere"
+    }
   ],
-  "documenti_titolo": {"it": "Documenti da portare:", "ro": "Ce documente să aduceți:"},
+  "documenti_titolo": {
+    "it": "Documenti da portare:",
+    "ro": "Ce documente să aduceți:"
+  },
   "viaggio": [
-    {"it": "Controllate gli orari di treno o autobus per {citta} il giorno prima.", "ro": "Verificați cu o zi înainte orarul trenului sau al autobuzului spre {citta}."},
-    {"it": "Partite in tempo per arrivare 30 minuti prima.", "ro": "Plecați din timp, ca să ajungeți cu 30 de minute mai devreme."},
-    {"it": "Chiedete al centro se serve un accompagnatore.", "ro": "Întrebați centrul dacă este nevoie de un însoțitor."},
-    {"it": "Portate acqua, i farmaci del giorno e il caricabatterie del telefono.", "ro": "Luați apă, medicamentele zilei și încărcătorul de telefon."}
+    {
+      "it": "Controllate gli orari di treno o autobus per {citta} il giorno prima.",
+      "ro": "Verificați cu o zi înainte orarul trenului sau al autobuzului spre {citta}."
+    },
+    {
+      "it": "Partite in tempo per arrivare 30 minuti prima.",
+      "ro": "Plecați din timp, ca să ajungeți cu 30 de minute mai devreme."
+    },
+    {
+      "it": "Chiedete al centro se serve un accompagnatore.",
+      "ro": "Întrebați centrul dacă este nevoie de un însoțitor."
+    },
+    {
+      "it": "Portate acqua, i farmaci del giorno e il caricabatterie del telefono.",
+      "ro": "Luați apă, medicamentele zilei și încărcătorul de telefon."
+    }
   ],
-  "nota_medico": {"it": "Lingua della paziente: rumeno. Bisogni: mediatore linguistico alla visita; arriva da {casa} ({km} km); l'accompagna il figlio Andrei, che fa da caregiver.", "ro": "Limba pacientei: română. Nevoi: mediator lingvistic la vizită; vine din {casa} ({km} km); este însoțită de fiul ei, Andrei, care îi acordă îngrijire."},
-  "elena_qui": {"it": "Elena è qui", "ro": "Elena este aici"},
-  "box_393": {"it": "In Italia passano in media 393 giorni dall'ok dell'EMA al paziente (EFPIA W.A.I.T. 2025).", "ro": "În Italia trec în medie 393 de zile de la aprobarea EMA până la pacient (EFPIA W.A.I.T. 2025)."},
-  "disclaimer": {"it": "Parlane con il tuo medico o farmacista. Emergenza: 112.", "ro": "Discutați cu medicul sau farmacistul dumneavoastră. Urgențe: 112."}
+  "nota_medico": {
+    "it": "Lingua della paziente: rumeno. Bisogni: mediatore linguistico alla visita; arriva da {casa} ({km} km); l'accompagna il figlio Andrei, che fa da caregiver.",
+    "ro": "Limba pacientei: română. Nevoi: mediator lingvistic la vizită; vine din {casa} ({km} km); este însoțită de fiul ei, Andrei, care îi acordă îngrijire."
+  },
+  "elena_qui": {
+    "it": "Elena è qui",
+    "ro": "Elena este aici"
+  },
+  "box_393": {
+    "it": "In Italia passano in media 393 giorni dall'ok dell'EMA al paziente (EFPIA W.A.I.T. 2025).",
+    "ro": "În Italia trec în medie 393 de zile de la aprobarea EMA până la pacient (EFPIA W.A.I.T. 2025)."
+  },
+  "disclaimer": {
+    "it": "Parlane con il tuo medico o farmacista. Emergenza: 112.",
+    "ro": "Discutați cu medicul sau farmacistul dumneavoastră. Urgențe: 112."
+  },
+  "ui": {
+    "sottotitolo": {
+      "it": "Capire, orientarsi, organizzarsi: lo stesso percorso di cura, in due lingue.",
+      "ro": "Să înțelegeți, să vă orientați, să vă organizați: același drum de îngrijire, în două limbi."
+    },
+    "chi_sei": {
+      "it": "Chi sei?",
+      "ro": "Cine sunteți?"
+    },
+    "caregiver_titolo": {
+      "it": "Mi prendo cura di un familiare",
+      "ro": "Am grijă de un membru al familiei"
+    },
+    "caregiver_testo": {
+      "it": "Organizzo visite, rinnovi e documenti. Vedo tutto in italiano, con le schede da mostrare al genitore nella sua lingua.",
+      "ro": "Organizez vizitele, reînnoirile și documentele."
+    },
+    "caregiver_bottone": {
+      "it": "Entra come caregiver",
+      "ro": "Intrați ca aparținător"
+    },
+    "paziente_titolo": {
+      "it": "Sono il paziente",
+      "ro": "Sunt pacientul"
+    },
+    "paziente_testo": {
+      "it": "Informazioni semplici nella mia lingua, a caratteri grandi e lette ad alta voce.",
+      "ro": "Informații simple, în limba mea, cu litere mari și citite cu voce tare."
+    },
+    "paziente_bottone": {
+      "it": "Entra come paziente",
+      "ro": "Intrați ca pacient"
+    },
+    "cambia": {
+      "it": "↩ Cambia profilo",
+      "ro": "↩ Schimbați profilul"
+    },
+    "malattia": {
+      "it": "Malattia",
+      "ro": "Boala"
+    },
+    "citta": {
+      "it": "Città",
+      "ro": "Orașul"
+    },
+    "tab1": {
+      "it": "① Studi clinici",
+      "ro": "① Studii clinice"
+    },
+    "tab2": {
+      "it": "② Dal medico",
+      "ro": "② La medic"
+    },
+    "tab3": {
+      "it": "③ Rinnovo del piano",
+      "ro": "③ Reînnoirea planului"
+    },
+    "studi_trovati": {
+      "it": "{n} studi cercano partecipanti vicino a {casa}.",
+      "ro": "{n} studii caută participanți aproape de {casa}."
+    },
+    "copia": {
+      "it": "Registro non raggiungibile: copia salvata il {data}.",
+      "ro": "Registrul nu răspunde: copie salvată pe {data}."
+    },
+    "esempio": {
+      "it": "Studi di ESEMPIO, non reali.",
+      "ro": "Studii de EXEMPLU, nu sunt reale."
+    },
+    "tocca": {
+      "it": "Toccate una scheda per leggere tutte le informazioni.",
+      "ro": "Atingeți o fișă pentru a citi toate informațiile."
+    },
+    "apri": {
+      "it": "Apri tutte le informazioni",
+      "ro": "Deschideți toate informațiile"
+    },
+    "sito": {
+      "it": "Vai al sito ufficiale ↗",
+      "ro": "Site-ul oficial ↗"
+    },
+    "km_casa": {
+      "it": "{km} km da casa",
+      "ro": "la {km} km de casă"
+    },
+    "titolo_dialog": {
+      "it": "Informazioni sullo studio",
+      "ro": "Informații despre studiu"
+    },
+    "viaggio_farmaco": {
+      "it": "Il viaggio di un farmaco",
+      "ro": "Drumul unui medicament"
+    },
+    "sei_qui": {
+      "it": "Siete qui",
+      "ro": "Sunteți aici"
+    },
+    "studio_medico": {
+      "it": "Lo studio di cui volete parlare con il medico",
+      "ro": "Studiul despre care vreți să vorbiți cu medicul"
+    },
+    "domande": {
+      "it": "Domande per il medico",
+      "ro": "Întrebări pentru medic"
+    },
+    "mostra_medico": {
+      "it": "Da mostrare al medico (in italiano)",
+      "ro": "Arătați medicului (în italiană)"
+    },
+    "nessuno_studio": {
+      "it": "Nessuno studio vicino a casa per questa malattia.",
+      "ro": "Nu există studii aproape de casă pentru această boală."
+    },
+    "caso": {
+      "it": "Esempio",
+      "ro": "Exemplu"
+    },
+    "caso_etichetta": {
+      "it": "{colore} – scade tra {n} giorni",
+      "ro": "{colore} – expiră în {n} {de}zile"
+    },
+    "colori": {
+      "Rosso": "Roșu",
+      "Giallo": "Galben",
+      "Verde": "Verde"
+    },
+    "giorni_scadenza": {
+      "it": "Giorni alla scadenza",
+      "ro": "Zile până la expirare"
+    },
+    "attesa": {
+      "it": "Attesa media del centro",
+      "ro": "Așteptare medie la centru"
+    },
+    "entro": {
+      "it": "Prenotate entro",
+      "ro": "Programați-vă până pe"
+    },
+    "sintetico": {
+      "it": "Tempi d'attesa sintetici: il semaforo è un prototipo.",
+      "ro": "Timpi de așteptare fictivi: semaforul este un prototip."
+    },
+    "documenti": {
+      "it": "Documenti da portare",
+      "ro": "Documente de luat"
+    },
+    "calendario": {
+      "it": "Aggiungi il promemoria al calendario",
+      "ro": "Adăugați memento-ul în calendar"
+    },
+    "andrei": {
+      "it": "Andrei può scrivere al centro per voi, dalla sua schermata.",
+      "ro": "Andrei poate scrie centrului pentru dumneavoastră, din ecranul lui."
+    },
+    "nota_demo": {
+      "it": "Demo con dati sintetici e open data (ClinicalTrials.gov). Le frasi in rumeno sono una revisione IA, da verificare con una persona madrelingua. Nessun dato viene salvato.",
+      "ro": "Demonstrație cu date fictive și date publice (ClinicalTrials.gov). Frazele în română sunt revizuite de IA și trebuie verificate de un vorbitor nativ. Nu se salvează nicio dată."
+    }
+  }
 }

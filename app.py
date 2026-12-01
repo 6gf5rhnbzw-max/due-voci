@@ -10,7 +10,7 @@ import pandas as pd
 import streamlit as st
 
 from organizza import crea_ics, data_prenotazione, semaforo
-from studi import cerca_studi, eta_anni, eta_leggibile, km
+from studi import cerca_studi, de_ro, eta_anni, eta_leggibile, km
 from voce import pulsante_ascolta
 
 BASE = Path(__file__).resolve().parent
@@ -123,26 +123,226 @@ def dettagli_studio(s):
     st.caption("Per le domande da portare al medico su questo studio, aprite la sezione ② Orientarsi.")
 
 
-# ---------- intestazione ----------
-st.html(
-    "<div class='dv-header'><div class='dv-logo'>DV</div><div>"
-    "<h1>Due Voci</h1>"
-    "<p>Capire, orientarsi, organizzarsi: lo stesso percorso di cura in italiano per chi organizza "
-    "e in rumeno, scritto e letto ad alta voce, per chi si cura.</p></div></div>"
-)
+U = F["ui"]
+SCELTE_BASE = {"patologia_idx": 0, "casa": "Rieti", "centro_idx": 0}
+
+
+def scelte():
+    """Scelte del profilo condivise tra le due viste (i widget nascosti perdono il loro stato)."""
+    return {**SCELTE_BASE, **st.session_state.get("scelte", {})}
+
+
+def intestazione(l):
+    altra = "ro" if l == "it" else "it"
+    st.html("<div class='dv-header'><div class='dv-logo'>DV</div><div><h1>Due Voci</h1>"
+            f"<p>{e(U['sottotitolo'][l])}<br><span style='font-size:.88rem'>{e(U['sottotitolo'][altra])}</span></p>"
+            "</div></div>")
+
+
+def bottone_cambia(l):
+    _, col = st.columns([4, 1])
+    if col.button(U["cambia"][l], key="cambia", use_container_width=True):
+        st.session_state.pop("ruolo", None)
+        st.rerun()
+
+
+def piede(l):
+    altra = "ro" if l == "it" else "it"
+    st.html(f"<div class='dv-footer'><strong>{e(F['disclaimer'][l])}</strong><br>{e(F['disclaimer'][altra])}<br>"
+            f"{e(U['nota_demo'][l])}</div>")
+
+
+def timeline(l, segnaposto):
+    altra = "ro" if l == "it" else "it"
+    passi = []
+    for n, t in enumerate(tappe, 1):
+        qui = t.get("qui")
+        sopra = f"<div class='dv-qui'>📍 {e(segnaposto[l])}</div>" if qui else ""
+        passi.append(
+            f"<div class='dv-tappa{' qui' if qui else ''}'><div class='dv-num'>{n}</div><div>{sopra}"
+            f"<h4>{e(t['nome'][l])}</h4><p>{e(t[l])}</p><p class='ro'>{e(t[altra])}</p></div></div>"
+        )
+    st.html(f"<div class='dv-timeline'>{''.join(passi)}</div>")
+
+
+@st.dialog(U["titolo_dialog"]["ro"], width="large")
+def dettagli_studio_ro(s, voce):
+    sede = s["sedi"][0]
+    eta = frase_eta(s)
+    dove = F["sede"]["ro"].format(centro=sede["centro"], citta=sede["citta"], km=sede["km"])
+    st.html(f"<a class='dv-ufficiale' href='{e(s['link'])}' target='_blank'>{e(U['sito']['ro'])}</a>"
+            f"<div class='dv-codice'>{e(s['nct'])}</div>")
+    riquadro_ro(f"pdett-{s['nct']}", [F["fasi"][s["fase"]]["ro"], F["stato"]["RECRUITING"]["ro"], eta["ro"] + ".",
+                                      dove + ".", F["fine_domande"]["ro"]], voce, U["titolo_dialog"]["ro"])
+    st.caption(f"“{s['titolo']}” — {F['testo_originale']['ro']}")
+
+
+# =====================================================================
+# PRIMO PASSO: CHI SEI?
+# =====================================================================
+if "ruolo" not in st.session_state:
+    intestazione("it")
+    st.html(f"<h2 class='dv-chi'>{e(U['chi_sei']['it'])} <span>· {e(U['chi_sei']['ro'])}</span></h2>")
+    col_c, col_p = st.columns(2, gap="large")
+    with col_c:
+        with st.container(border=True, key="ruolo-caregiver"):
+            st.html(f"<div class='dv-ruolo-icona'>🧑‍🤝‍🧑</div><h3>{e(U['caregiver_titolo']['it'])}</h3>"
+                    f"<p class='dv-ruolo-altra'>{e(U['caregiver_titolo']['ro'])}</p>"
+                    f"<p>{e(U['caregiver_testo']['it'])}</p>")
+            if st.button(U["caregiver_bottone"]["it"], type="primary", use_container_width=True, key="entra-caregiver"):
+                st.session_state["ruolo"] = "caregiver"
+                st.rerun()
+    with col_p:
+        with st.container(border=True, key="ruolo-paziente"):
+            st.html(f"<div class='dv-ruolo-icona'>🧓</div><h3>{e(U['paziente_titolo']['ro'])}</h3>"
+                    f"<p class='dv-ruolo-altra'>{e(U['paziente_titolo']['it'])}</p>"
+                    f"<p>{e(U['paziente_testo']['ro'])}</p><p class='dv-ruolo-altra'>{e(U['paziente_testo']['it'])}</p>")
+            if st.button(f"{U['paziente_bottone']['ro']} · {U['paziente_bottone']['it']}", type="primary",
+                         use_container_width=True, key="entra-paziente"):
+                st.session_state["ruolo"] = "paziente"
+                st.rerun()
+    piede("it")
+    st.stop()
+
+
+# =====================================================================
+# VISTA PAZIENTE (Elena): tutto in rumeno, testo grande, voce ovunque
+# =====================================================================
+def vista_paziente():
+    intestazione("ro")
+    bottone_cambia("ro")
+    sc = scelte()
+    voce = opzioni["lingue_genitore"][0]["voce"]
+    patologie = opzioni["patologie"]
+    nomi_citta = list(citta.keys())
+    with st.container(key="profilo"):
+        c1, c2 = st.columns(2)
+        i = c1.selectbox(U["malattia"]["ro"], range(len(patologie)), index=sc["patologia_idx"],
+                         format_func=lambda k: patologie[k]["ro"], key="p_patologia")
+        casa = c2.selectbox(U["citta"]["ro"], nomi_citta, index=nomi_citta.index(sc["casa"]), key="p_casa")
+    st.session_state["scelte"] = {**sc, "patologia_idx": i, "casa": casa}
+    patologia, centro = patologie[i], centri[sc["centro_idx"]]
+    lat, lon = citta[casa]["lat"], citta[casa]["lon"]
+
+    t1, t2, t3 = st.tabs([U["tab1"]["ro"], U["tab2"]["ro"], U["tab3"]["ro"]])
+
+    # ---- 1. Studii clinice ----
+    tutti, fonte, quando = studi_in_cache(patologia["query"], lat, lon)
+    studi = [s for s in tutti if eta_anni(s["eta_max"]) is None or eta_anni(s["eta_max"]) >= 18]
+    with t1:
+        if fonte == "copia":
+            st.warning(U["copia"]["ro"].format(data=quando))
+        elif fonte == "esempio":
+            st.error(U["esempio"]["ro"])
+        st.html(f"<p class='dv-grande'><strong>{e(U['studi_trovati']['ro'].format(n=len(studi), casa=casa))}</strong></p>")
+        st.caption(U["tocca"]["ro"])
+        colonne = st.columns(3, gap="medium")
+        for n, s in enumerate(studi[:12]):
+            sede = s["sedi"][0]
+            with colonne[n % 3]:
+                with st.container(border=True, key=f"card-p{n}"):
+                    st.html(
+                        f"<a class='dv-ufficiale' href='{e(s['link'])}' target='_blank'>{e(U['sito']['ro'])}</a>"
+                        f"<div class='dv-codice'>{e(s['nct'])}</div>"
+                        f"<div class='dv-card-testa'><span class='dv-icona'>{ICONA_FASE[s['fase']]}</span>"
+                        f"<span class='dv-card-titolo'>{e(FASE_BREVE[s['fase']][1].capitalize())}</span></div>"
+                        f"<p class='dv-card-riga'>📍 {e(sede['citta'])} · <strong>"
+                        f"{e(U['km_casa']['ro'].format(km=sede['km']))}</strong></p>"
+                        f"<p class='dv-card-riga'>👤 {e(frase_eta(s)['ro'])}</p>"
+                    )
+                    if st.button(U["apri"]["ro"], key=f"p-apri-{n}", use_container_width=True):
+                        dettagli_studio_ro(s, voce)
+        st.subheader(U["viaggio_farmaco"]["ro"])
+        st.html(f"<div class='dv-avviso'><strong>{e(F['box_393']['ro'])}</strong></div>")
+        timeline("ro", U["sei_qui"])
+
+    # ---- 2. La medic ----
+    with t2:
+        if not studi:
+            st.info(U["nessuno_studio"]["ro"])
+        else:
+            k = st.selectbox(U["studio_medico"]["ro"], range(len(studi)), key="p_studio",
+                             format_func=lambda x: f"{studi[x]['nct']} · {FASE_BREVE[studi[x]['fase']][1]} · "
+                                                   f"{studi[x]['sedi'][0]['citta']} ({studi[x]['sedi'][0]['km']} km)")
+            s = studi[k]
+            sede = s["sedi"][0]
+            mn, mx = eta_leggibile(s["eta_min"]), eta_leggibile(s["eta_max"])
+            valori = {
+                l: {"nct": s["nct"], "fase": FASE_BREVE[s["fase"]][0 if l == "it" else 1], "centro": sede["centro"],
+                    "km": sede["km"], "min": mn[l] if mn else "", "max": mx[l] if mx else ""}
+                for l in ("it", "ro")
+            }
+            cond = {"sempre": True, "eta": bool(mn and mx), "lontano": sede["km"] > 50, "lingua": True}
+            domande = [d for d in F["domande"] if cond[d["quando"]]]
+            riquadro_ro("p-domande", [f"{n}. {d['ro'].format(**valori['ro'])}" for n, d in enumerate(domande, 1)]
+                        + [F["fine_domande"]["ro"]], voce, U["domande"]["ro"])
+            st.write("")
+            with st.container(border=True):
+                etichetta(U["mostra_medico"]["ro"])
+                st.markdown("\n".join(f"{n}. {d['it'].format(**valori['it'])}" for n, d in enumerate(domande, 1)))
+
+    # ---- 3. Reînnoirea planului ----
+    with t3:
+        giorni_caso = {U["caso_etichetta"]["ro"].format(colore=U["colori"][x["colore"]],
+                                                        n=centro["attesa_giorni"] + x["margine"],
+                                                        de=de_ro(centro["attesa_giorni"] + x["margine"])):
+                       centro["attesa_giorni"] + x["margine"] for x in casi}
+        caso = st.radio(U["caso"]["ro"], list(giorni_caso), horizontal=True, key="p_caso")
+        scadenza = date.today() + timedelta(days=giorni_caso[caso])
+        colore, margine, giorni = semaforo(scadenza, centro["attesa_giorni"])
+        entro = data_prenotazione(scadenza, centro["attesa_giorni"])
+        st.html(
+            f"<div class='dv-semaforo' role='status'><div class='dv-luce' style='background:{COLORI_SEMAFORO[colore]}'></div>"
+            f"<div><p class='titolo'>{e(F['semaforo'][colore]['ro'])}</p>"
+            f"<p class='sotto'>{e(F['semaforo'][colore]['it'])}</p></div></div>"
+        )
+        m1, m2, m3 = st.columns(3)
+        m1.metric(U["giorni_scadenza"]["ro"], giorni)
+        m2.metric(U["attesa"]["ro"], centro["attesa_giorni"])
+        m3.metric(U["entro"]["ro"], gg(entro))
+        st.caption(U["sintetico"]["ro"])
+        riquadro_ro("p-scheda", [F["semaforo"][colore]["ro"], F["scadenza"]["ro"].format(data=gg(scadenza)),
+                                 F["prenota_entro"]["ro"].format(data=gg(entro))], voce)
+        st.write("")
+        with st.container(border=True):
+            st.markdown(f"**📄 {U['documenti']['ro']}**")
+            for n, d in enumerate(F["documenti"]):
+                st.checkbox(d["ro"], key=f"p-doc{n}")
+        ics = crea_ics(F["prenota_entro"]["ro"].format(data=gg(entro)), entro,
+                       F["scadenza"]["ro"].format(data=gg(scadenza)))
+        st.download_button(f"📅 {U['calendario']['ro']}", ics, file_name="reinnoire-plan-terapeutic.ics",
+                           mime="text/calendar", use_container_width=True, type="primary")
+        st.caption(U["andrei"]["ro"])
+
+    piede("ro")
+
+
+if st.session_state["ruolo"] == "paziente":
+    vista_paziente()
+    st.stop()
+
+
+# =====================================================================
+# VISTA CAREGIVER (Andrei)
+# =====================================================================
+intestazione("it")
+bottone_cambia("it")
 
 # ---------- profilo: i campi chiusi da cui parte tutto ----------
 with st.container(key="profilo"):
     etichetta("La vostra situazione · persona della demo: Andrei (21 anni) e la madre Elena (50 anni)")
     c1, c2, c3, c4 = st.columns([1.1, 0.9, 0.8, 1.6])
     patologie = opzioni["patologie"]
-    i = c1.selectbox("Patologia", range(len(patologie)), format_func=lambda k: patologie[k]["it"], key="patologia_idx")
+    sc = scelte()
+    i = c1.selectbox("Patologia", range(len(patologie)), index=sc["patologia_idx"],
+                     format_func=lambda k: patologie[k]["it"], key="patologia_idx")
     nomi_citta = list(citta.keys())
-    casa = c2.selectbox("Città di casa", nomi_citta, index=nomi_citta.index("Rieti"), key="casa")
+    casa = c2.selectbox("Città di casa", nomi_citta, index=nomi_citta.index(sc["casa"]), key="casa")
     lingue = opzioni["lingue_genitore"]
     j = c3.selectbox("Lingua del genitore", range(len(lingue)), format_func=lambda k: lingue[k]["it"], key="lingua_idx")
-    c = c4.selectbox("Centro che segue Elena (sintetico)", range(len(centri)),
+    c = c4.selectbox("Centro che segue Elena (sintetico)", range(len(centri)), index=sc["centro_idx"],
                      format_func=lambda k: centri[k]["nome"], key="centro_idx")
+st.session_state["scelte"] = {"patologia_idx": i, "casa": casa, "centro_idx": c}
 
 patologia, lingua, centro = patologie[i], lingue[j], centri[c]
 lat_casa, lon_casa = citta[casa]["lat"], citta[casa]["lon"]
@@ -194,15 +394,7 @@ with tab_capire:
 
     st.subheader("Il viaggio di un farmaco")
     st.html(f"<div class='dv-avviso'><strong>{e(F['box_393']['it'])}</strong><br>{e(F['box_393']['ro'])}</div>")
-    passi = []
-    for n, t in enumerate(tappe, 1):
-        qui = t.get("qui")
-        sopra = f"<div class='dv-qui'>📍 {e(F['elena_qui']['it'])} / {e(F['elena_qui']['ro'])}</div>" if qui else ""
-        passi.append(
-            f"<div class='dv-tappa{' qui' if qui else ''}'><div class='dv-num'>{n}</div><div>{sopra}"
-            f"<h4>{e(t['nome']['it'])}</h4><p>{e(t['it'])}</p><p class='ro'>{e(t['ro'])}</p></div></div>"
-        )
-    st.html(f"<div class='dv-timeline'>{''.join(passi)}</div>")
+    timeline("it", F["elena_qui"])
 
 # =====================================================================
 # 2. ORIENTARSI
@@ -332,8 +524,4 @@ with tab_organizzarsi:
     ], voce_ro)
 
 # ---------- piè di pagina (su ogni pagina) ----------
-st.html(
-    f"<div class='dv-footer'><strong>{e(F['disclaimer']['it'])}</strong><br>{e(F['disclaimer']['ro'])}<br>"
-    "Demo con dati sintetici e open data (ClinicalTrials.gov). Le frasi in rumeno sono una revisione IA, "
-    "da verificare con una persona madrelingua. Nessun dato viene salvato.</div>"
-)
+piede("it")

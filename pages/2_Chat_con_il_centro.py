@@ -121,7 +121,9 @@ st.warning(
 )
 
 with st.sidebar:
-    scelta = st.radio("Chi sei?", list(VISTE.keys()))
+    # Parte dalla vista del ruolo scelto nella pagina principale (caregiver o paziente).
+    iniziale = 2 if st.session_state.get("ruolo") == "paziente" else 0
+    scelta = st.radio("Chi sei?", list(VISTE.keys()), index=iniziale)
     vista = VISTE[scelta]
     st.divider()
     if st.button("Svuota la chat (solo demo)"):
