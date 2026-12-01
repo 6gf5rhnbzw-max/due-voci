@@ -1,0 +1,70 @@
+{
+  "nota": "Frasi della chat con il centro. Rumeno in registro formale (dumneavoastră), rivisto da un'IA in due passaggi: da far verificare a una persona madrelingua prima del pilota.",
+  "verificata_da": "revisione IA – da verificare con madrelingua",
+  "nomi": {
+    "caregiver": "Andrei (figlio di Elena)",
+    "medico": "Centro di Roma – medico o infermiere (fittizio)"
+  },
+  "contesto_demo": {
+    "paziente": "Elena, 50 anni (persona sintetica)",
+    "lingua": "Rumeno",
+    "bisogni": "Mediatore linguistico alla visita; arriva da Rieti (viaggio)",
+    "piano_terapeutico": "In scadenza: vedere la sezione Organizzarsi"
+  },
+  "caregiver": [
+    {
+      "it": "Il piano terapeutico di mia madre scade il {data}. Possiamo prenotare il rinnovo?",
+      "ro": "Planul terapeutic al mamei mele expiră pe {data}. Putem programa reînnoirea?"
+    },
+    {
+      "it": "Mia madre parla rumeno: è possibile avere un mediatore linguistico alla visita?",
+      "ro": "Mama mea vorbește română: este posibil să avem un mediator lingvistic la vizită?"
+    },
+    {
+      "it": "Quali documenti dobbiamo portare alla visita?",
+      "ro": "Ce documente trebuie să aducem la vizită?"
+    },
+    {
+      "it": "Veniamo da fuori città: a che ora conviene arrivare?",
+      "ro": "Venim din alt oraș: la ce oră e bine să ajungem?"
+    },
+    {
+      "it": "Mia madre ha una domanda sullo studio clinico che abbiamo visto: possiamo parlarne alla visita?",
+      "ro": "Mama mea are o întrebare despre studiul clinic pe care l-am văzut: putem vorbi despre asta la vizită?"
+    },
+    {
+      "it": "Grazie, confermiamo.",
+      "ro": "Mulțumim, confirmăm."
+    }
+  ],
+  "medico": [
+    {
+      "it": "Visita confermata il {data}.",
+      "ro": "Vizita este confirmată pe {data}."
+    },
+    {
+      "it": "Portate il piano terapeutico, la tessera sanitaria e l'elenco dei farmaci che prende.",
+      "ro": "Aduceți planul terapeutic, tessera sanitaria (cardul de sănătate) și lista medicamentelor pe care le ia."
+    },
+    {
+      "it": "Prenotiamo noi il mediatore linguistico per la visita.",
+      "ro": "Rezervăm noi mediatorul lingvistic pentru vizită."
+    },
+    {
+      "it": "Arrivate 30 minuti prima per l'accettazione.",
+      "ro": "Veniți cu 30 de minute mai devreme pentru înregistrare."
+    },
+    {
+      "it": "Ne parliamo di persona alla visita.",
+      "ro": "Discutăm personal, la vizită."
+    },
+    {
+      "it": "Per le urgenze non usate questa chat: chiamate il 112.",
+      "ro": "Pentru urgențe nu folosiți acest chat: sunați la 112."
+    }
+  ],
+  "avvisi": {
+    "libero_it": "Messaggio scritto liberamente: non viene tradotto.",
+    "libero_ro": "Mesaj scris liber, în italiană: nu este tradus. Rugați-l pe Andrei sau pe un mediator să vă explice."
+  }
+}

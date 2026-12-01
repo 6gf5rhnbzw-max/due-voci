@@ -1,0 +1,14 @@
+{
+  "nota": "Patologie selezionabili: etichetta IT, etichetta RO, query in inglese per ClinicalTrials.gov. Owner: ruolo B.",
+  "patologie": [
+    {"it": "Psoriasi", "ro": "Psoriazis", "query": "psoriasis"},
+    {"it": "Artrite reumatoide", "ro": "Poliartrită reumatoidă", "query": "rheumatoid arthritis"},
+    {"it": "Sclerosi multipla", "ro": "Scleroză multiplă", "query": "multiple sclerosis"},
+    {"it": "Emicrania", "ro": "Migrenă", "query": "migraine"},
+    {"it": "Dermatite atopica", "ro": "Dermatită atopică", "query": "atopic dermatitis"},
+    {"it": "BPCO (broncopneumopatia cronica ostruttiva)", "ro": "BPOC (bronhopneumopatie obstructivă cronică)", "query": "chronic obstructive pulmonary disease"}
+  ],
+  "lingue_genitore": [
+    {"it": "Rumeno", "codice": "ro", "voce": "ro-RO"}
+  ]
+}
