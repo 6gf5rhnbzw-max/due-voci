@@ -8,10 +8,14 @@ def test_km_rieti_roma():
 
 
 def test_eta_leggibile():
-    assert studi.eta_leggibile("18 Years") == {"it": "18 anni", "ro": "18 ani"}
-    assert studi.eta_leggibile("1 Year") == {"it": "1 anno", "ro": "1 an"}
-    assert studi.eta_leggibile("6 Months") == {"it": "6 mesi", "ro": "6 luni"}
-    assert studi.eta_leggibile("40 Years") == {"it": "40 anni", "ro": "40 de ani"}
+    assert studi.eta_leggibile("18 Years") == {"it": "18 anni", "ro": "18 ani", "en": "18 years", "es": "18 años",
+                                               "uk": "18 років"}
+    assert studi.eta_leggibile("1 Year")["it"] == "1 anno"
+    assert studi.eta_leggibile("1 Year")["uk"] == "1 року"
+    assert studi.eta_leggibile("21 Years")["uk"] == "21 року"
+    assert studi.eta_leggibile("6 Months")["ro"] == "6 luni"
+    assert studi.eta_leggibile("6 Months")["es"] == "6 meses"
+    assert studi.eta_leggibile("40 Years")["ro"] == "40 de ani"
     assert studi.eta_leggibile(None) is None
 
 

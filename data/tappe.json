@@ -1,12 +1,104 @@
 {
   "nota": "Il viaggio di un farmaco, IT/RO. Owner: ruolo B.",
   "tappe": [
-    {"nome": {"it": "Ricerca", "ro": "Cercetare"}, "it": "Gli scienziati cercano una nuova molecola.", "ro": "Oamenii de știință caută o moleculă nouă."},
-    {"nome": {"it": "Studi clinici", "ro": "Studii clinice"}, "it": "Il farmaco si prova sulle persone, in 3 fasi.", "ro": "Medicamentul este testat pe oameni, în 3 faze."},
-    {"nome": {"it": "EMA", "ro": "EMA"}, "it": "L'Agenzia europea controlla che sia sicuro ed efficace.", "ro": "Agenția Europeană verifică dacă este sigur și eficient."},
-    {"nome": {"it": "AIFA", "ro": "AIFA"}, "it": "L'Agenzia italiana decide prezzo e rimborso.", "ro": "Agenția Italiană stabilește prețul și compensarea."},
-    {"nome": {"it": "Regione", "ro": "Regiunea"}, "it": "La Regione indica i centri che possono prescriverlo.", "ro": "Regiunea stabilește centrele care îl pot prescrie."},
-    {"nome": {"it": "Piano terapeutico", "ro": "Planul terapeutic"}, "it": "Lo specialista di un centro autorizzato lo prescrive.", "ro": "Specialistul unui centru autorizat îl prescrie.", "qui": true},
-    {"nome": {"it": "Farmacia", "ro": "Farmacia"}, "it": "Il farmaco si ritira in farmacia (ospedaliera o sul territorio).", "ro": "Medicamentul se ridică de la farmacie (a spitalului sau din oraș)."}
+    {
+      "nome": {
+        "it": "Ricerca",
+        "ro": "Cercetare",
+        "en": "Research",
+        "es": "Investigación",
+        "uk": "Дослідження"
+      },
+      "it": "Gli scienziati cercano una nuova molecola.",
+      "ro": "Oamenii de știință caută o moleculă nouă.",
+      "en": "Scientists look for a new molecule.",
+      "es": "Los científicos buscan una nueva molécula.",
+      "uk": "Науковці шукають нову молекулу."
+    },
+    {
+      "nome": {
+        "it": "Studi clinici",
+        "ro": "Studii clinice",
+        "en": "Clinical studies",
+        "es": "Estudios clínicos",
+        "uk": "Клінічні дослідження"
+      },
+      "it": "Il farmaco si prova sulle persone, in 3 fasi.",
+      "ro": "Medicamentul este testat pe oameni, în 3 faze.",
+      "en": "The medicine is tested on people, in 3 phases.",
+      "es": "El medicamento se prueba en personas, en 3 fases.",
+      "uk": "Ліки перевіряють на людях у 3 фази."
+    },
+    {
+      "nome": {
+        "it": "EMA",
+        "ro": "EMA",
+        "en": "EMA",
+        "es": "EMA",
+        "uk": "EMA"
+      },
+      "it": "L'Agenzia europea controlla che sia sicuro ed efficace.",
+      "ro": "Agenția Europeană verifică dacă este sigur și eficient.",
+      "en": "The European Agency checks that it is safe and effective.",
+      "es": "La Agencia Europea comprueba que sea seguro y eficaz.",
+      "uk": "Європейське агентство перевіряє, чи вони безпечні та ефективні."
+    },
+    {
+      "nome": {
+        "it": "AIFA",
+        "ro": "AIFA",
+        "en": "AIFA",
+        "es": "AIFA",
+        "uk": "AIFA"
+      },
+      "it": "L'Agenzia italiana decide prezzo e rimborso.",
+      "ro": "Agenția Italiană stabilește prețul și compensarea.",
+      "en": "The Italian Agency decides price and reimbursement.",
+      "es": "La Agencia Italiana decide el precio y el reembolso.",
+      "uk": "Італійське агентство визначає ціну та відшкодування."
+    },
+    {
+      "nome": {
+        "it": "Regione",
+        "ro": "Regiunea",
+        "en": "Region",
+        "es": "Región",
+        "uk": "Регіон"
+      },
+      "it": "La Regione indica i centri che possono prescriverlo.",
+      "ro": "Regiunea stabilește centrele care îl pot prescrie.",
+      "en": "The Region names the centres that can prescribe it.",
+      "es": "La Región indica los centros que pueden recetarlo.",
+      "uk": "Регіон визначає центри, які можуть його призначати."
+    },
+    {
+      "nome": {
+        "it": "Piano terapeutico",
+        "ro": "Planul terapeutic",
+        "en": "Treatment plan",
+        "es": "Plan terapéutico",
+        "uk": "План лікування"
+      },
+      "it": "Lo specialista di un centro autorizzato lo prescrive.",
+      "ro": "Specialistul unui centru autorizat îl prescrie.",
+      "qui": true,
+      "en": "A specialist at an authorised centre prescribes it.",
+      "es": "Un especialista de un centro autorizado lo receta.",
+      "uk": "Спеціаліст уповноваженого центру призначає його."
+    },
+    {
+      "nome": {
+        "it": "Farmacia",
+        "ro": "Farmacia",
+        "en": "Pharmacy",
+        "es": "Farmacia",
+        "uk": "Аптека"
+      },
+      "it": "Il farmaco si ritira in farmacia (ospedaliera o sul territorio).",
+      "ro": "Medicamentul se ridică de la farmacie (a spitalului sau din oraș).",
+      "en": "The medicine is collected at the pharmacy (hospital or local).",
+      "es": "El medicamento se recoge en la farmacia (del hospital o del barrio).",
+      "uk": "Ліки отримують в аптеці (лікарняній або міській)."
+    }
   ]
 }

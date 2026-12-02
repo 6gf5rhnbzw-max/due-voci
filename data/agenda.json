@@ -1,16 +1,87 @@
 {
   "nota": "Agenda SINTETICA di Elena per la demo: giorni contati da oggi. Le medicine sono promemoria senza dosi ('come scritto nel piano terapeutico'). Owner: ruolo C.",
   "visite": [
-    {"giorni": 2, "ora": "08:00", "it": "Esami del sangue", "ro": "Analize de sânge", "luogo": "Laboratorio analisi – Ospedale di Rieti (fittizio)", "icona": "🩸"},
-    {"giorni": 12, "ora": "10:30", "it": "Visita di controllo in dermatologia", "ro": "Vizită de control la dermatologie", "luogo": "centro", "icona": "🩺", "visita": true}
+    {
+      "giorni": 2,
+      "ora": "08:00",
+      "it": "Esami del sangue",
+      "ro": "Analize de sânge",
+      "luogo": "Laboratorio analisi – Ospedale di Rieti (fittizio)",
+      "icona": "🩸",
+      "en": "Blood tests",
+      "es": "Análisis de sangre",
+      "uk": "Аналіз крові"
+    },
+    {
+      "giorni": 12,
+      "ora": "10:30",
+      "it": "Visita di controllo in dermatologia",
+      "ro": "Vizită de control la dermatologie",
+      "luogo": "centro",
+      "icona": "🩺",
+      "visita": true,
+      "en": "Dermatology check-up",
+      "es": "Revisión en dermatología",
+      "uk": "Контрольний огляд у дерматолога"
+    }
   ],
   "farmaci": [
-    {"it": "Crema per la pelle", "ro": "Cremă pentru piele", "quando_it": "la sera", "quando_ro": "seara", "ogni_giorni": 1, "inizio": 0, "icona": "🧴"},
-    {"it": "Iniezione della terapia", "ro": "Injecția terapiei", "quando_it": "al mattino", "quando_ro": "dimineața", "ogni_giorni": 14, "inizio": 3, "icona": "💉"}
+    {
+      "it": "Crema per la pelle",
+      "ro": "Cremă pentru piele",
+      "ogni_giorni": 1,
+      "inizio": 0,
+      "icona": "🧴",
+      "en": "Skin cream",
+      "es": "Crema para la piel",
+      "uk": "Крем для шкіри",
+      "quando": {
+        "it": "la sera",
+        "ro": "seara",
+        "en": "in the evening",
+        "es": "por la noche",
+        "uk": "увечері"
+      }
+    },
+    {
+      "it": "Iniezione della terapia",
+      "ro": "Injecția terapiei",
+      "ogni_giorni": 14,
+      "inizio": 3,
+      "icona": "💉",
+      "en": "Therapy injection",
+      "es": "Inyección del tratamiento",
+      "uk": "Ін'єкція терапії",
+      "quando": {
+        "it": "al mattino",
+        "ro": "dimineața",
+        "en": "in the morning",
+        "es": "por la mañana",
+        "uk": "вранці"
+      }
+    }
   ],
   "tipi_visita": [
-    {"it": "Visita di rinnovo del piano terapeutico", "ro": "Vizită pentru reînnoirea planului terapeutic"},
-    {"it": "Visita di controllo", "ro": "Vizită de control"},
-    {"it": "Esami del sangue", "ro": "Analize de sânge"}
+    {
+      "it": "Visita di rinnovo del piano terapeutico",
+      "ro": "Vizită pentru reînnoirea planului terapeutic",
+      "en": "Visit to renew the treatment plan",
+      "es": "Visita para renovar el plan terapéutico",
+      "uk": "Візит для поновлення плану лікування"
+    },
+    {
+      "it": "Visita di controllo",
+      "ro": "Vizită de control",
+      "en": "Check-up visit",
+      "es": "Visita de control",
+      "uk": "Контрольний візит"
+    },
+    {
+      "it": "Esami del sangue",
+      "ro": "Analize de sânge",
+      "en": "Blood tests",
+      "es": "Análisis de sangre",
+      "uk": "Аналіз крові"
+    }
   ]
 }

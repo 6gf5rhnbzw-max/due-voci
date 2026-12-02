@@ -4,8 +4,8 @@ import json
 import streamlit.components.v1 as components
 
 
-def pulsante_ascolta(testo, lingua="ro-RO", n=0, etichetta="🔊 Ascultă / Ascolta"):
-    """Legge `testo` ad alta voce nel browser. `n` rende unico l'id del pulsante."""
+def pulsante_ascolta(testo, lingua="ro-RO", n=0, etichetta="🔊", rate=0.9):
+    """Legge `testo` ad alta voce nel browser. `n` rende unico l'id del pulsante; `rate` più basso = più lento."""
     testo_js = json.dumps(testo)
     components.html(
         f"""
@@ -18,7 +18,7 @@ def pulsante_ascolta(testo, lingua="ro-RO", n=0, etichetta="🔊 Ascultă / Asco
           document.getElementById("b{n}").onclick = function () {{
             var u = new SpeechSynthesisUtterance({testo_js});
             u.lang = "{lingua}";
-            u.rate = 0.9;
+            u.rate = {rate};
             var v = window.speechSynthesis.getVoices().find(function (x) {{ return x.lang.replace("_", "-") === "{lingua}"; }});
             if (v) {{ u.voice = v; }}
             window.speechSynthesis.cancel();

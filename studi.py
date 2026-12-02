@@ -19,26 +19,43 @@ def km(lat1, lon1, lat2, lon2):
     return round(6371 * 2 * asin(sqrt(a)))
 
 
+LINGUE = ("it", "ro", "en", "es", "uk")
+
+# Per ogni unità: forma singolare e plurale in it, ro, en, es; in ucraino il genitivo
+# (le frasi dicono "від 18 років" / "до 1 року"): (singolare, plurale).
 _UNITA = {
-    "year": ("anno", "anni", "an", "ani"),
-    "month": ("mese", "mesi", "lună", "luni"),
-    "week": ("settimana", "settimane", "săptămână", "săptămâni"),
-    "day": ("giorno", "giorni", "zi", "zile"),
+    "year": {"it": ("anno", "anni"), "ro": ("an", "ani"), "en": ("year", "years"), "es": ("año", "años"),
+             "uk": ("року", "років")},
+    "month": {"it": ("mese", "mesi"), "ro": ("lună", "luni"), "en": ("month", "months"), "es": ("mes", "meses"),
+              "uk": ("місяця", "місяців")},
+    "week": {"it": ("settimana", "settimane"), "ro": ("săptămână", "săptămâni"), "en": ("week", "weeks"),
+             "es": ("semana", "semanas"), "uk": ("тижня", "тижнів")},
+    "day": {"it": ("giorno", "giorni"), "ro": ("zi", "zile"), "en": ("day", "days"), "es": ("día", "días"),
+            "uk": ("дня", "днів")},
 }
 
 
+def _parola(n, lingua, forme):
+    uno, molti = forme
+    if lingua == "uk":  # genitivo: 1, 21, 31… → singolare (tranne 11)
+        return uno if n % 10 == 1 and n % 100 != 11 else molti
+    if lingua == "ro":
+        return uno if n == 1 else de_ro(n) + molti
+    return uno if n == 1 else molti
+
+
 def eta_leggibile(testo):
-    """'18 Years' -> {'it': '18 anni', 'ro': '18 ani'}; valore mancante -> None."""
+    """'18 Years' -> {'it': '18 anni', 'ro': '18 ani', 'en': '18 years', ...}; valore mancante -> None."""
     if not testo:
         return None
     parti = testo.split()
     try:
         n = int(parti[0])
     except (ValueError, IndexError):
-        return {"it": testo, "ro": testo}
+        return {l: testo for l in LINGUE}
     unita = parti[1].lower().rstrip("s") if len(parti) > 1 else "year"
-    it1, itn, ro1, ron = _UNITA.get(unita, _UNITA["year"])
-    return {"it": f"{n} {it1 if n == 1 else itn}", "ro": f"{n} {ro1 if n == 1 else de_ro(n) + ron}"}
+    forme = _UNITA.get(unita, _UNITA["year"])
+    return {l: f"{n} {_parola(n, l, forme[l])}" for l in LINGUE}
 
 
 def de_ro(n):

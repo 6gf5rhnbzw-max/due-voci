@@ -1,525 +1,1183 @@
 {
-  "nota": "Frasi fisse IT/RO. Rumeno in registro formale (dumneavoastră), revisione IA in due passaggi. Owner: ruolo B.",
-  "verificata_da": "revisione IA – da verificare con madrelingua",
+  "nota": "Frasi fisse IT/RO/EN/ES/UK. Registro formale. Revisione IA, da verificare con persone madrelingua. Owner: ruolo B.",
+  "verificata_da": "revisione IA – da verificare con madrelingua (RO, EN, ES, UK)",
   "fasi": {
     "PHASE1": {
       "it": "Fase 1: si prova il farmaco su poche persone per capire se è sicuro.",
-      "ro": "Faza 1: medicamentul este testat pe puține persoane, pentru a vedea dacă este sigur."
+      "ro": "Faza 1: medicamentul este testat pe puține persoane, pentru a vedea dacă este sigur.",
+      "en": "Phase 1: the medicine is tested on a few people to see if it is safe.",
+      "es": "Fase 1: el medicamento se prueba en pocas personas para ver si es seguro.",
+      "uk": "Фаза 1: ліки перевіряють на невеликій кількості людей, щоб з'ясувати, чи вони безпечні."
     },
     "PHASE2": {
       "it": "Fase 2: si prova su un gruppo più grande per capire se funziona.",
-      "ro": "Faza 2: este testat pe un grup mai mare, pentru a vedea dacă funcționează."
+      "ro": "Faza 2: este testat pe un grup mai mare, pentru a vedea dacă funcționează.",
+      "en": "Phase 2: it is tested on a larger group to see if it works.",
+      "es": "Fase 2: se prueba en un grupo más grande para ver si funciona.",
+      "uk": "Фаза 2: їх перевіряють на більшій групі, щоб з'ясувати, чи вони діють."
     },
     "PHASE3": {
       "it": "Fase 3: il nuovo farmaco si confronta con le cure già in uso, su molte persone, prima della richiesta di approvazione.",
-      "ro": "Faza 3: noul medicament este comparat cu tratamentele existente, pe multe persoane, înainte de cererea de aprobare."
+      "ro": "Faza 3: noul medicament este comparat cu tratamentele existente, pe multe persoane, înainte de cererea de aprobare.",
+      "en": "Phase 3: the new medicine is compared with existing treatments, on many people, before approval is requested.",
+      "es": "Fase 3: el nuevo medicamento se compara con los tratamientos actuales, en muchas personas, antes de pedir la aprobación.",
+      "uk": "Фаза 3: нові ліки порівнюють із наявним лікуванням на багатьох людях, перш ніж просити про схвалення."
     },
     "PHASE4": {
       "it": "Fase 4: il farmaco è già approvato e si continua a controllarlo nella vita di tutti i giorni.",
-      "ro": "Faza 4: medicamentul este deja aprobat și este urmărit în continuare în viața de zi cu zi."
+      "ro": "Faza 4: medicamentul este deja aprobat și este urmărit în continuare în viața de zi cu zi.",
+      "en": "Phase 4: the medicine is already approved and continues to be monitored in everyday life.",
+      "es": "Fase 4: el medicamento ya está aprobado y se sigue controlando en la vida diaria.",
+      "uk": "Фаза 4: ліки вже схвалені, і за ними продовжують стежити в повсякденному житті."
     },
     "NA": {
       "it": "Studio senza fase: non prova un nuovo farmaco, ma per esempio un dispositivo, un esame o un modo di curare.",
-      "ro": "Studiu fără fază: nu testează un medicament nou, ci, de exemplu, un dispozitiv, o analiză sau un mod de tratament."
+      "ro": "Studiu fără fază: nu testează un medicament nou, ci, de exemplu, un dispozitiv, o analiză sau un mod de tratament.",
+      "en": "Study without a phase: it does not test a new medicine but, for example, a device, a test or a way of treating.",
+      "es": "Estudio sin fase: no prueba un medicamento nuevo, sino por ejemplo un dispositivo, una prueba o una forma de tratamiento.",
+      "uk": "Дослідження без фази: перевіряють не нові ліки, а, наприклад, пристрій, обстеження чи спосіб лікування."
     },
     "OSSERVAZIONALE": {
       "it": "Studio osservazionale: si osserva come vanno le cure, senza cambiare la terapia.",
-      "ro": "Studiu observațional: se urmărește cum decurge tratamentul, fără a schimba terapia."
+      "ro": "Studiu observațional: se urmărește cum decurge tratamentul, fără a schimba terapia.",
+      "en": "Observational study: researchers watch how treatment goes, without changing it.",
+      "es": "Estudio observacional: se observa cómo va el tratamiento, sin cambiarlo.",
+      "uk": "Спостережне дослідження: стежать за перебігом лікування, не змінюючи його."
     }
   },
   "stato": {
     "RECRUITING": {
       "it": "Lo studio sta cercando partecipanti adesso.",
-      "ro": "Studiul caută participanți acum."
+      "ro": "Studiul caută participanți acum.",
+      "en": "The study is looking for participants now.",
+      "es": "El estudio está buscando participantes ahora.",
+      "uk": "Дослідження зараз шукає учасників."
     }
   },
   "testo_originale": {
     "it": "Testo originale del registro: chiedete al medico di spiegarvelo.",
-    "ro": "Textul original din registru: rugați-l pe medic să vi-l explice."
+    "ro": "Textul original din registru: rugați-l pe medic să vi-l explice.",
+    "en": "Original text from the registry: ask your doctor to explain it.",
+    "es": "Texto original del registro: pida a su médico que se lo explique.",
+    "uk": "Оригінальний текст реєстру: попросіть лікаря пояснити його."
   },
   "eta": {
     "tra": {
       "it": "Per persone tra {min} e {max}",
-      "ro": "Pentru persoane între {min} și {max}"
+      "ro": "Pentru persoane între {min} și {max}",
+      "en": "For people aged {min} to {max}",
+      "es": "Para personas de entre {min} y {max}",
+      "uk": "Для людей віком від {min} до {max}"
     },
     "da": {
       "it": "Per persone da {min} in su",
-      "ro": "Pentru persoane de la {min} în sus"
+      "ro": "Pentru persoane de la {min} în sus",
+      "en": "For people aged {min} and over",
+      "es": "Para personas de {min} en adelante",
+      "uk": "Для людей віком від {min}"
     },
     "fino": {
       "it": "Per persone fino a {max}",
-      "ro": "Pentru persoane până la {max}"
+      "ro": "Pentru persoane până la {max}",
+      "en": "For people up to {max}",
+      "es": "Para personas de hasta {max}",
+      "uk": "Для людей віком до {max}"
     },
     "tutte": {
       "it": "Nessun limite d'età indicato",
-      "ro": "Nu este indicată o limită de vârstă"
+      "ro": "Nu este indicată o limită de vârstă",
+      "en": "No age limit given",
+      "es": "No se indica límite de edad",
+      "uk": "Вікове обмеження не вказано"
     }
   },
   "sede": {
     "it": "Sede più vicina: {centro}, {citta} – {km} km da casa",
-    "ro": "Cel mai apropiat centru: {centro}, {citta} – la {km} km de casă"
+    "ro": "Cel mai apropiat centru: {centro}, {citta} – la {km} km de casă",
+    "en": "Nearest site: {centro}, {citta} – {km} km from home",
+    "es": "Centro más cercano: {centro}, {citta} – a {km} km de casa",
+    "uk": "Найближчий центр: {centro}, {citta} – {km} км від дому"
   },
   "domande": [
     {
       "quando": "sempre",
       "it": "Lo studio {nct} ({fase}) potrebbe essere adatto nel mio caso?",
-      "ro": "Studiul {nct} ({fase}) ar putea fi potrivit în cazul meu?"
+      "ro": "Studiul {nct} ({fase}) ar putea fi potrivit în cazul meu?",
+      "en": "Could study {nct} ({fase}) be suitable in my case?",
+      "es": "¿Podría el estudio {nct} ({fase}) ser adecuado en mi caso?",
+      "uk": "Чи може дослідження {nct} ({fase}) підійти в моєму випадку?"
     },
     {
       "quando": "eta",
       "it": "Lo studio è per persone tra {min} e {max}: vale anche per me?",
-      "ro": "Studiul este pentru persoane între {min} și {max}: se aplică și în cazul meu?"
+      "ro": "Studiul este pentru persoane între {min} și {max}: se aplică și în cazul meu?",
+      "en": "The study is for people aged {min} to {max}: does it apply to me too?",
+      "es": "El estudio es para personas de entre {min} y {max}: ¿vale también para mí?",
+      "uk": "Дослідження для людей віком від {min} до {max}: чи стосується це і мене?"
     },
     {
       "quando": "sempre",
       "it": "Cosa cambierebbe rispetto alla cura che faccio adesso?",
-      "ro": "Ce s-ar schimba față de tratamentul pe care îl urmez acum?"
+      "ro": "Ce s-ar schimba față de tratamentul pe care îl urmez acum?",
+      "en": "What would change compared with the treatment I have now?",
+      "es": "¿Qué cambiaría respecto al tratamiento que sigo ahora?",
+      "uk": "Що зміниться порівняно з лікуванням, яке я отримую зараз?"
     },
     {
       "quando": "sempre",
       "it": "Quante volte dovrei andare al centro {centro}, a {km} km da casa?",
-      "ro": "De câte ori ar trebui să merg la centrul {centro}, la {km} km de casă?"
+      "ro": "De câte ori ar trebui să merg la centrul {centro}, la {km} km de casă?",
+      "en": "How often would I need to go to {centro}, {km} km from home?",
+      "es": "¿Cuántas veces tendría que ir al centro {centro}, a {km} km de casa?",
+      "uk": "Як часто мені треба буде їздити до центру {centro}, за {km} км від дому?"
     },
     {
       "quando": "lontano",
       "it": "Le spese di viaggio sono rimborsate?",
-      "ro": "Cheltuielile de călătorie sunt decontate?"
+      "ro": "Cheltuielile de călătorie sunt decontate?",
+      "en": "Are travel costs reimbursed?",
+      "es": "¿Se reembolsan los gastos de viaje?",
+      "uk": "Чи відшкодовують витрати на дорогу?"
     },
     {
       "quando": "lingua",
       "it": "Posso avere un mediatore linguistico durante le visite?",
-      "ro": "Pot avea un mediator lingvistic în timpul vizitelor?"
+      "ro": "Pot avea un mediator lingvistic în timpul vizitelor?",
+      "en": "Can I have a language mediator during the visits?",
+      "es": "¿Puedo tener un mediador lingüístico durante las visitas?",
+      "uk": "Чи можу я мати мовного посередника під час візитів?"
     },
     {
       "quando": "sempre",
       "it": "Posso ritirarmi dallo studio quando voglio?",
-      "ro": "Mă pot retrage din studiu oricând doresc?"
+      "ro": "Mă pot retrage din studiu oricând doresc?",
+      "en": "Can I leave the study whenever I want?",
+      "es": "¿Puedo dejar el estudio cuando quiera?",
+      "uk": "Чи можу я вийти з дослідження будь-коли?"
     }
   ],
   "fine_domande": {
     "it": "Solo il medico può dire se uno studio è adatto a voi.",
-    "ro": "Doar medicul vă poate spune dacă un studiu este potrivit pentru dumneavoastră."
+    "ro": "Doar medicul vă poate spune dacă un studiu este potrivit pentru dumneavoastră.",
+    "en": "Only your doctor can say whether a study is suitable for you.",
+    "es": "Solo su médico puede decir si un estudio es adecuado para usted.",
+    "uk": "Лише лікар може сказати, чи підходить Вам дослідження."
   },
   "semaforo": {
     "ROSSO": {
       "it": "ROSSO: prenotate subito il rinnovo.",
-      "ro": "ROȘU: programați imediat reînnoirea."
+      "ro": "ROȘU: programați imediat reînnoirea.",
+      "en": "RED: book the renewal now.",
+      "es": "ROJO: pida cita para la renovación ahora mismo.",
+      "uk": "ЧЕРВОНИЙ: запишіться на поновлення негайно."
     },
     "GIALLO": {
       "it": "GIALLO: prenotate il rinnovo entro pochi giorni.",
-      "ro": "GALBEN: programați reînnoirea în următoarele zile."
+      "ro": "GALBEN: programați reînnoirea în următoarele zile.",
+      "en": "YELLOW: book the renewal in the next few days.",
+      "es": "AMARILLO: pida cita para la renovación en los próximos días.",
+      "uk": "ЖОВТИЙ: запишіться на поновлення найближчими днями."
     },
     "VERDE": {
       "it": "VERDE: c'è tempo, ma segnate la data.",
-      "ro": "VERDE: aveți timp, dar notați data."
+      "ro": "VERDE: aveți timp, dar notați data.",
+      "en": "GREEN: there is time, but note the date.",
+      "es": "VERDE: hay tiempo, pero apunte la fecha.",
+      "uk": "ЗЕЛЕНИЙ: час є, але запишіть дату."
     }
   },
   "scadenza": {
     "it": "Il piano terapeutico scade il {data}.",
-    "ro": "Planul terapeutic expiră pe {data}."
+    "ro": "Planul terapeutic expiră pe {data}.",
+    "en": "The treatment plan expires on {data}.",
+    "es": "El plan terapéutico vence el {data}.",
+    "uk": "План лікування закінчується {data}."
   },
   "prenota_entro": {
     "it": "Prenotate entro il {data}.",
-    "ro": "Programați-vă până pe {data}."
+    "ro": "Programați-vă până pe {data}.",
+    "en": "Book by {data}.",
+    "es": "Pida cita antes del {data}.",
+    "uk": "Запишіться до {data}."
   },
   "documenti": [
     {
       "it": "Piano terapeutico in scadenza",
-      "ro": "Planul terapeutic care expiră"
+      "ro": "Planul terapeutic care expiră",
+      "en": "Treatment plan that is expiring",
+      "es": "Plan terapéutico que vence",
+      "uk": "План лікування, термін якого спливає"
     },
     {
       "it": "Tessera sanitaria",
-      "ro": "Tessera sanitaria (cardul de sănătate)"
+      "ro": "Tessera sanitaria (cardul de sănătate)",
+      "en": "Health card (tessera sanitaria)",
+      "es": "Tarjeta sanitaria (tessera sanitaria)",
+      "uk": "Медична картка (tessera sanitaria)"
     },
     {
       "it": "Documento d'identità",
-      "ro": "Actul de identitate"
+      "ro": "Actul de identitate",
+      "en": "Identity document",
+      "es": "Documento de identidad",
+      "uk": "Документ, що посвідчує особу"
     },
     {
       "it": "Elenco dei farmaci che prende adesso",
-      "ro": "Lista medicamentelor pe care le luați acum"
+      "ro": "Lista medicamentelor pe care le luați acum",
+      "en": "List of the medicines you take now",
+      "es": "Lista de los medicamentos que toma ahora",
+      "uk": "Список ліків, які Ви зараз приймаєте"
     },
     {
       "it": "Ultimi esami del sangue e referti",
-      "ro": "Ultimele analize de sânge și rezultate medicale"
+      "ro": "Ultimele analize de sânge și rezultate medicale",
+      "en": "Latest blood tests and medical reports",
+      "es": "Últimos análisis de sangre e informes médicos",
+      "uk": "Останні аналізи крові та медичні висновки"
     },
     {
       "it": "Impegnativa del medico di famiglia, se il centro la chiede",
-      "ro": "Trimiterea de la medicul de familie, dacă centrul o cere"
+      "ro": "Trimiterea de la medicul de familie, dacă centrul o cere",
+      "en": "Referral from the family doctor, if the centre asks for it",
+      "es": "Volante del médico de cabecera, si el centro lo pide",
+      "uk": "Направлення від сімейного лікаря, якщо центр його вимагає"
     }
   ],
   "documenti_titolo": {
     "it": "Documenti da portare:",
-    "ro": "Ce documente să aduceți:"
+    "ro": "Ce documente să aduceți:",
+    "en": "Documents to bring:",
+    "es": "Documentos que debe llevar:",
+    "uk": "Документи, які треба взяти:"
   },
   "viaggio": [
     {
       "it": "Controllate gli orari di treno o autobus per {citta} il giorno prima.",
-      "ro": "Verificați cu o zi înainte orarul trenului sau al autobuzului spre {citta}."
+      "ro": "Verificați cu o zi înainte orarul trenului sau al autobuzului spre {citta}.",
+      "en": "Check train or bus times to {citta} the day before.",
+      "es": "Consulte el horario del tren o del autobús a {citta} el día anterior.",
+      "uk": "Напередодні перевірте розклад потягів або автобусів до {citta}."
     },
     {
       "it": "Partite in tempo per arrivare 30 minuti prima.",
-      "ro": "Plecați din timp, ca să ajungeți cu 30 de minute mai devreme."
+      "ro": "Plecați din timp, ca să ajungeți cu 30 de minute mai devreme.",
+      "en": "Leave in time to arrive 30 minutes early.",
+      "es": "Salga con tiempo para llegar 30 minutos antes.",
+      "uk": "Виїжджайте заздалегідь, щоб прибути на 30 хвилин раніше."
     },
     {
       "it": "Chiedete al centro se serve un accompagnatore.",
-      "ro": "Întrebați centrul dacă este nevoie de un însoțitor."
+      "ro": "Întrebați centrul dacă este nevoie de un însoțitor.",
+      "en": "Ask the centre whether you need someone to accompany you.",
+      "es": "Pregunte al centro si necesita un acompañante.",
+      "uk": "Запитайте в центрі, чи потрібен супровід."
     },
     {
       "it": "Portate acqua, i farmaci del giorno e il caricabatterie del telefono.",
-      "ro": "Luați apă, medicamentele zilei și încărcătorul de telefon."
+      "ro": "Luați apă, medicamentele zilei și încărcătorul de telefon.",
+      "en": "Bring water, the day's medicines and your phone charger.",
+      "es": "Lleve agua, los medicamentos del día y el cargador del teléfono.",
+      "uk": "Візьміть воду, ліки на день і зарядку для телефону."
     }
   ],
-  "nota_medico": {
-    "it": "Lingua della paziente: rumeno. Bisogni: mediatore linguistico alla visita; arriva da {casa} ({km} km); l'accompagna il figlio Andrei, che fa da caregiver.",
-    "ro": "Limba pacientei: română. Nevoi: mediator lingvistic la vizită; vine din {casa} ({km} km); este însoțită de fiul ei, Andrei, care îi acordă îngrijire."
-  },
   "elena_qui": {
     "it": "Elena è qui",
-    "ro": "Elena este aici"
+    "ro": "Elena este aici",
+    "en": "Elena is here",
+    "es": "Elena está aquí",
+    "uk": "Олена тут"
   },
   "box_393": {
     "it": "In Italia passano in media 393 giorni dall'ok dell'EMA al paziente (EFPIA W.A.I.T. 2025).",
-    "ro": "În Italia trec în medie 393 de zile de la aprobarea EMA până la pacient (EFPIA W.A.I.T. 2025)."
+    "ro": "În Italia trec în medie 393 de zile de la aprobarea EMA până la pacient (EFPIA W.A.I.T. 2025).",
+    "en": "In Italy it takes on average 393 days from EMA approval to the patient (EFPIA W.A.I.T. 2025).",
+    "es": "En Italia pasan de media 393 días desde la aprobación de la EMA hasta el paciente (EFPIA W.A.I.T. 2025).",
+    "uk": "В Італії від схвалення EMA до пацієнта в середньому минає 393 дні (EFPIA W.A.I.T. 2025)."
   },
   "disclaimer": {
     "it": "Parlane con il tuo medico o farmacista. Emergenza: 112.",
-    "ro": "Discutați cu medicul sau farmacistul dumneavoastră. Urgențe: 112."
+    "ro": "Discutați cu medicul sau farmacistul dumneavoastră. Urgențe: 112.",
+    "en": "Talk to your doctor or pharmacist. Emergency: 112.",
+    "es": "Hable con su médico o farmacéutico. Emergencias: 112.",
+    "uk": "Порадьтеся з лікарем або фармацевтом. Екстрена допомога: 112."
   },
   "ui": {
     "sottotitolo": {
-      "it": "Capire, orientarsi, organizzarsi: lo stesso percorso di cura, in due lingue.",
-      "ro": "Să înțelegeți, să vă orientați, să vă organizați: același drum de îngrijire, în două limbi."
+      "it": "Capire, orientarsi, organizzarsi: lo stesso percorso di cura, con due voci.",
+      "ro": "Să înțelegeți, să vă orientați, să vă organizați: același drum de îngrijire, cu două voci.",
+      "en": "Understand, find your way, get organised: the same care journey, with two voices.",
+      "es": "Entender, orientarse, organizarse: el mismo camino de cuidado, con dos voces.",
+      "uk": "Зрозуміти, зорієнтуватися, організуватися: той самий шлях лікування двома голосами."
     },
     "chi_sei": {
       "it": "Chi sei?",
-      "ro": "Cine sunteți?"
+      "ro": "Cine sunteți?",
+      "en": "Who are you?",
+      "es": "¿Quién es usted?",
+      "uk": "Хто Ви?"
     },
     "caregiver_titolo": {
       "it": "Mi prendo cura di un familiare",
-      "ro": "Am grijă de un membru al familiei"
+      "ro": "Am grijă de un membru al familiei",
+      "en": "I care for a family member",
+      "es": "Cuido de un familiar",
+      "uk": "Я доглядаю за членом родини"
     },
     "caregiver_testo": {
       "it": "Organizzo visite, rinnovi e documenti. Vedo tutto in italiano, con le schede da mostrare al genitore nella sua lingua.",
-      "ro": "Organizez vizitele, reînnoirile și documentele."
+      "ro": "Organizez vizitele, reînnoirile și documentele.",
+      "en": "I organise visits, renewals and documents.",
+      "es": "Organizo visitas, renovaciones y documentos.",
+      "uk": "Я організовую візити, поновлення та документи."
     },
     "caregiver_bottone": {
       "it": "Entra come caregiver",
-      "ro": "Intrați ca aparținător"
+      "ro": "Intrați ca aparținător",
+      "en": "Enter as caregiver",
+      "es": "Entrar como cuidador",
+      "uk": "Увійти як доглядач"
     },
     "paziente_titolo": {
       "it": "Sono il paziente",
-      "ro": "Sunt pacientul"
+      "ro": "Sunt pacientul",
+      "en": "I am the patient",
+      "es": "Soy el paciente",
+      "uk": "Я пацієнт"
     },
     "paziente_testo": {
       "it": "Informazioni semplici nella mia lingua, a caratteri grandi e lette ad alta voce.",
-      "ro": "Informații simple, în limba mea, cu litere mari și citite cu voce tare."
+      "ro": "Informații simple, în limba mea, cu litere mari și citite cu voce tare.",
+      "en": "Simple information in my language, in large print and read aloud.",
+      "es": "Información sencilla en mi idioma, con letra grande y leída en voz alta.",
+      "uk": "Проста інформація моєю мовою, великим шрифтом і вголос."
     },
     "paziente_bottone": {
       "it": "Entra come paziente",
-      "ro": "Intrați ca pacient"
+      "ro": "Intrați ca pacient",
+      "en": "Enter as patient",
+      "es": "Entrar como paciente",
+      "uk": "Увійти як пацієнт"
     },
     "cambia": {
       "it": "↩ Cambia profilo",
-      "ro": "↩ Schimbați profilul"
+      "ro": "↩ Schimbați profilul",
+      "en": "↩ Change profile",
+      "es": "↩ Cambiar perfil",
+      "uk": "↩ Змінити профіль"
     },
     "malattia": {
       "it": "Malattia",
-      "ro": "Boala"
+      "ro": "Boala",
+      "en": "Illness",
+      "es": "Enfermedad",
+      "uk": "Хвороба"
     },
     "citta": {
       "it": "Città",
-      "ro": "Orașul"
+      "ro": "Orașul",
+      "en": "City",
+      "es": "Ciudad",
+      "uk": "Місто"
     },
     "tab1": {
       "it": "① Studi clinici",
-      "ro": "① Studii clinice"
+      "ro": "① Studii clinice",
+      "en": "① Clinical studies",
+      "es": "① Estudios clínicos",
+      "uk": "① Клінічні дослідження"
     },
     "tab2": {
       "it": "② Dal medico",
-      "ro": "② La medic"
+      "ro": "② La medic",
+      "en": "② At the doctor's",
+      "es": "② En el médico",
+      "uk": "② У лікаря"
     },
     "tab3": {
       "it": "③ Rinnovo del piano",
-      "ro": "③ Reînnoirea planului"
+      "ro": "③ Reînnoirea planului",
+      "en": "③ Plan renewal",
+      "es": "③ Renovación del plan",
+      "uk": "③ Поновлення плану"
     },
     "studi_trovati": {
       "it": "{n} studi cercano partecipanti vicino a {casa}.",
-      "ro": "{n} studii caută participanți aproape de {casa}."
+      "ro": "{n} studii caută participanți aproape de {casa}.",
+      "en": "{n} studies are looking for participants near {casa}.",
+      "es": "{n} estudios buscan participantes cerca de {casa}.",
+      "uk": "Досліджень, що шукають учасників поблизу {casa}: {n}."
     },
     "copia": {
       "it": "Registro non raggiungibile: copia salvata il {data}.",
-      "ro": "Registrul nu răspunde: copie salvată pe {data}."
+      "ro": "Registrul nu răspunde: copie salvată pe {data}.",
+      "en": "Registry not reachable: copy saved on {data}.",
+      "es": "Registro no disponible: copia guardada el {data}.",
+      "uk": "Реєстр недоступний: копію збережено {data}."
     },
     "esempio": {
       "it": "Studi di ESEMPIO, non reali.",
-      "ro": "Studii de EXEMPLU, nu sunt reale."
+      "ro": "Studii de EXEMPLU, nu sunt reale.",
+      "en": "EXAMPLE studies, not real.",
+      "es": "Estudios de EJEMPLO, no reales.",
+      "uk": "ПРИКЛАДИ досліджень, не справжні."
     },
     "tocca": {
       "it": "Toccate una scheda per leggere tutte le informazioni.",
-      "ro": "Atingeți o fișă pentru a citi toate informațiile."
+      "ro": "Atingeți o fișă pentru a citi toate informațiile.",
+      "en": "Tap a card to read all the information.",
+      "es": "Toque una ficha para leer toda la información.",
+      "uk": "Торкніться картки, щоб прочитати всю інформацію."
     },
     "apri": {
       "it": "Apri tutte le informazioni",
-      "ro": "Deschideți toate informațiile"
+      "ro": "Deschideți toate informațiile",
+      "en": "Open all the information",
+      "es": "Abrir toda la información",
+      "uk": "Відкрити всю інформацію"
     },
     "sito": {
       "it": "Vai al sito ufficiale ↗",
-      "ro": "Site-ul oficial ↗"
+      "ro": "Site-ul oficial ↗",
+      "en": "Official website ↗",
+      "es": "Sitio oficial ↗",
+      "uk": "Офіційний сайт ↗"
     },
     "km_casa": {
       "it": "{km} km da casa",
-      "ro": "la {km} km de casă"
+      "ro": "la {km} km de casă",
+      "en": "{km} km from home",
+      "es": "a {km} km de casa",
+      "uk": "{km} км від дому"
     },
     "titolo_dialog": {
       "it": "Informazioni sullo studio",
-      "ro": "Informații despre studiu"
+      "ro": "Informații despre studiu",
+      "en": "About the study",
+      "es": "Información sobre el estudio",
+      "uk": "Інформація про дослідження"
     },
     "viaggio_farmaco": {
       "it": "Il viaggio di un farmaco",
-      "ro": "Drumul unui medicament"
+      "ro": "Drumul unui medicament",
+      "en": "The journey of a medicine",
+      "es": "El camino de un medicamento",
+      "uk": "Шлях ліків"
     },
     "sei_qui": {
       "it": "Siete qui",
-      "ro": "Sunteți aici"
+      "ro": "Sunteți aici",
+      "en": "You are here",
+      "es": "Usted está aquí",
+      "uk": "Ви тут"
     },
     "studio_medico": {
       "it": "Lo studio di cui volete parlare con il medico",
-      "ro": "Studiul despre care vreți să vorbiți cu medicul"
+      "ro": "Studiul despre care vreți să vorbiți cu medicul",
+      "en": "The study you want to discuss with your doctor",
+      "es": "El estudio del que quiere hablar con su médico",
+      "uk": "Дослідження, яке Ви хочете обговорити з лікарем"
     },
     "domande": {
       "it": "Domande per il medico",
-      "ro": "Întrebări pentru medic"
+      "ro": "Întrebări pentru medic",
+      "en": "Questions for the doctor",
+      "es": "Preguntas para el médico",
+      "uk": "Запитання до лікаря"
     },
     "mostra_medico": {
       "it": "Da mostrare al medico (in italiano)",
-      "ro": "Arătați medicului (în italiană)"
+      "ro": "Arătați medicului (în italiană)",
+      "en": "Show the doctor (in Italian)",
+      "es": "Muestre al médico (en italiano)",
+      "uk": "Покажіть лікарю (італійською)"
     },
     "nessuno_studio": {
       "it": "Nessuno studio vicino a casa per questa malattia.",
-      "ro": "Nu există studii aproape de casă pentru această boală."
+      "ro": "Nu există studii aproape de casă pentru această boală.",
+      "en": "No studies near home for this illness.",
+      "es": "No hay estudios cerca de casa para esta enfermedad.",
+      "uk": "Поблизу дому немає досліджень для цієї хвороби."
     },
     "caso": {
       "it": "Esempio",
-      "ro": "Exemplu"
+      "ro": "Exemplu",
+      "en": "Example",
+      "es": "Ejemplo",
+      "uk": "Приклад"
     },
     "caso_etichetta": {
       "it": "{colore} – scade tra {n} giorni",
-      "ro": "{colore} – expiră în {n} {de}zile"
+      "ro": "{colore} – expiră în {n} {de}zile",
+      "en": "{colore} – expires in {n} days",
+      "es": "{colore} – vence en {n} días",
+      "uk": "{colore} – закінчується через {n} дн."
     },
     "colori": {
-      "Rosso": "Roșu",
-      "Giallo": "Galben",
-      "Verde": "Verde"
+      "Rosso": {
+        "it": "Rosso",
+        "ro": "Roșu",
+        "en": "Red",
+        "es": "Rojo",
+        "uk": "Червоний"
+      },
+      "Giallo": {
+        "it": "Giallo",
+        "ro": "Galben",
+        "en": "Yellow",
+        "es": "Amarillo",
+        "uk": "Жовтий"
+      },
+      "Verde": {
+        "it": "Verde",
+        "ro": "Verde",
+        "en": "Green",
+        "es": "Verde",
+        "uk": "Зелений"
+      }
     },
     "giorni_scadenza": {
       "it": "Giorni alla scadenza",
-      "ro": "Zile până la expirare"
+      "ro": "Zile până la expirare",
+      "en": "Days until expiry",
+      "es": "Días hasta el vencimiento",
+      "uk": "Днів до кінця терміну"
     },
     "attesa": {
       "it": "Attesa media del centro",
-      "ro": "Așteptare medie la centru"
+      "ro": "Așteptare medie la centru",
+      "en": "Average waiting time at the centre",
+      "es": "Espera media en el centro",
+      "uk": "Середнє очікування в центрі"
     },
     "entro": {
       "it": "Prenotate entro",
-      "ro": "Programați-vă până pe"
+      "ro": "Programați-vă până pe",
+      "en": "Book by",
+      "es": "Pida cita antes del",
+      "uk": "Запишіться до"
     },
     "sintetico": {
       "it": "Tempi d'attesa sintetici: il semaforo è un prototipo.",
-      "ro": "Timpi de așteptare fictivi: semaforul este un prototip."
+      "ro": "Timpi de așteptare fictivi: semaforul este un prototip.",
+      "en": "Synthetic waiting times: the traffic light is a prototype.",
+      "es": "Tiempos de espera ficticios: el semáforo es un prototipo.",
+      "uk": "Час очікування вигаданий: світлофор — це прототип."
     },
     "documenti": {
       "it": "Documenti da portare",
-      "ro": "Documente de luat"
+      "ro": "Documente de luat",
+      "en": "Documents to bring",
+      "es": "Documentos que debe llevar",
+      "uk": "Документи, які треба взяти"
     },
     "calendario": {
       "it": "Aggiungi il promemoria al calendario",
-      "ro": "Adăugați memento-ul în calendar"
+      "ro": "Adăugați memento-ul în calendar",
+      "en": "Add the reminder to your calendar",
+      "es": "Añadir el recordatorio al calendario",
+      "uk": "Додати нагадування в календар"
     },
     "andrei": {
       "it": "Andrei può scrivere al centro per voi, dalla sua schermata.",
-      "ro": "Andrei poate scrie centrului pentru dumneavoastră, din ecranul lui."
+      "ro": "Andrei poate scrie centrului pentru dumneavoastră, din ecranul lui.",
+      "en": "Andrei can write to the centre for you, from his screen.",
+      "es": "Andrei puede escribir al centro por usted, desde su pantalla.",
+      "uk": "Андрей може написати до центру замість Вас зі свого екрана."
     },
     "nota_demo": {
-      "it": "Demo con dati sintetici e open data (ClinicalTrials.gov). Le frasi in rumeno sono una revisione IA, da verificare con una persona madrelingua. Nessun dato viene salvato.",
-      "ro": "Demonstrație cu date fictive și date publice (ClinicalTrials.gov). Frazele în română sunt revizuite de IA și trebuie verificate de un vorbitor nativ. Nu se salvează nicio dată."
+      "it": "Demo con dati sintetici e open data (ClinicalTrials.gov). Le traduzioni sono una revisione IA, da verificare con persone madrelingua. Nessun dato viene salvato.",
+      "ro": "Demonstrație cu date fictive și date publice (ClinicalTrials.gov). Traducerile sunt revizuite de IA și trebuie verificate de vorbitori nativi. Nu se salvează nicio dată.",
+      "en": "Demo with synthetic and open data (ClinicalTrials.gov). Translations are AI-reviewed and must be checked by native speakers. No data is saved.",
+      "es": "Demostración con datos ficticios y datos abiertos (ClinicalTrials.gov). Las traducciones son una revisión hecha con IA y deben verificarlas hablantes nativos. No se guarda ningún dato.",
+      "uk": "Демонстрація з вигаданими та відкритими даними (ClinicalTrials.gov). Переклади перевірено ШІ, їх мають перевірити носії мови. Жодні дані не зберігаються."
     },
     "buna": {
       "it": "Buongiorno, Elena",
-      "ro": "Bună ziua, Elena"
+      "ro": "Bună ziua, Elena",
+      "en": "Hello, Elena",
+      "es": "Buenos días, Elena",
+      "uk": "Добрий день, Олено"
     },
     "azi": {
       "it": "Oggi è {data}",
-      "ro": "Astăzi este {data}"
+      "ro": "Astăzi este {data}",
+      "en": "Today is {data}",
+      "es": "Hoy es {data}",
+      "uk": "Сьогодні {data}"
     },
     "da_andrei": {
       "it": "Agenda preparata da Andrei · aggiornata alle {ora}",
-      "ro": "Agendă pregătită de Andrei · actualizată la ora {ora}"
+      "ro": "Agendă pregătită de Andrei · actualizată la ora {ora}",
+      "en": "Diary prepared by Andrei · updated at {ora}",
+      "es": "Agenda preparada por Andrei · actualizada a las {ora}",
+      "uk": "Розклад підготував Андрей · оновлено о {ora}"
     },
     "p_tab_agenda": {
       "it": "① La mia agenda",
-      "ro": "① Agenda mea"
+      "ro": "① Agenda mea",
+      "en": "① My diary",
+      "es": "① Mi agenda",
+      "uk": "① Мій розклад"
     },
     "p_tab_visita": {
       "it": "② Per la visita",
-      "ro": "② Pentru vizită"
+      "ro": "② Pentru vizită",
+      "en": "② For the visit",
+      "es": "② Para la visita",
+      "uk": "② Для візиту"
     },
     "p_tab_studi": {
       "it": "③ Studi clinici",
-      "ro": "③ Studii clinice"
+      "ro": "③ Studii clinice",
+      "en": "③ Clinical studies",
+      "es": "③ Estudios clínicos",
+      "uk": "③ Клінічні дослідження"
     },
     "medicine_oggi": {
       "it": "Medicine di oggi",
-      "ro": "Medicamentele de azi"
+      "ro": "Medicamentele de azi",
+      "en": "Today's medicines",
+      "es": "Medicamentos de hoy",
+      "uk": "Ліки на сьогодні"
     },
     "nessun_farmaco": {
       "it": "Oggi nessuna medicina in agenda.",
-      "ro": "Astăzi nu aveți medicamente în agendă."
+      "ro": "Astăzi nu aveți medicamente în agendă.",
+      "en": "No medicines in the diary today.",
+      "es": "Hoy no hay medicamentos en la agenda.",
+      "uk": "Сьогодні в розкладі немає ліків."
     },
     "farmaci_nota": {
       "it": "Come scritto dal medico nel piano terapeutico. Non cambiate nulla senza parlarne con il medico.",
-      "ro": "Așa cum a scris medicul în planul terapeutic. Nu schimbați nimic fără să vorbiți cu medicul."
+      "ro": "Așa cum a scris medicul în planul terapeutic. Nu schimbați nimic fără să vorbiți cu medicul.",
+      "en": "As written by the doctor in the treatment plan. Do not change anything without talking to the doctor.",
+      "es": "Tal como lo escribió el médico en el plan terapéutico. No cambie nada sin hablar con el médico.",
+      "uk": "Так, як лікар записав у плані лікування. Нічого не змінюйте, не порадившись із лікарем."
     },
     "prossimi": {
       "it": "Nei prossimi giorni",
-      "ro": "În zilele următoare"
+      "ro": "În zilele următoare",
+      "en": "In the coming days",
+      "es": "En los próximos días",
+      "uk": "Найближчими днями"
     },
     "prossimo": {
       "it": "Il prossimo impegno: {cosa}, {quando}.",
-      "ro": "Următorul lucru de făcut: {cosa}, {quando}."
+      "ro": "Următorul lucru de făcut: {cosa}, {quando}.",
+      "en": "Next thing to do: {cosa}, {quando}.",
+      "es": "Lo próximo: {cosa}, {quando}.",
+      "uk": "Наступна справа: {cosa}, {quando}."
     },
     "scadenza_evento": {
       "it": "Scade il piano terapeutico",
-      "ro": "Expiră planul terapeutic"
+      "ro": "Expiră planul terapeutic",
+      "en": "The treatment plan expires",
+      "es": "Vence el plan terapéutico",
+      "uk": "Закінчується план лікування"
     },
     "prenota_evento": {
       "it": "Prenotare il rinnovo del piano (lo fa Andrei)",
-      "ro": "Programarea reînnoirii planului (se ocupă Andrei)"
+      "ro": "Programarea reînnoirii planului (se ocupă Andrei)",
+      "en": "Booking the plan renewal (Andrei takes care of it)",
+      "es": "Pedir cita para renovar el plan (se encarga Andrei)",
+      "uk": "Запис на поновлення плану (цим займається Андрей)"
     },
     "richiesta": {
       "it": "Richiesta inviata: aspettate la conferma",
-      "ro": "Cerere trimisă: așteptați confirmarea"
+      "ro": "Cerere trimisă: așteptați confirmarea",
+      "en": "Request sent: wait for confirmation",
+      "es": "Solicitud enviada: espere la confirmación",
+      "uk": "Запит надіслано: чекайте підтвердження"
     },
     "prenota_bottone": {
       "it": "Prenoto da solo una visita",
-      "ro": "Programez singur(ă) o vizită"
+      "ro": "Programez singur(ă) o vizită",
+      "en": "I'll book a visit myself",
+      "es": "Pido cita yo mismo/a",
+      "uk": "Записатися на візит самостійно"
     },
     "prenota_titolo": {
       "it": "Prenotare una visita",
-      "ro": "Programați o vizită"
+      "ro": "Programați o vizită",
+      "en": "Book a visit",
+      "es": "Pedir una cita",
+      "uk": "Записатися на візит"
     },
     "tipo_visita": {
       "it": "Tipo di visita",
-      "ro": "Tipul vizitei"
+      "ro": "Tipul vizitei",
+      "en": "Type of visit",
+      "es": "Tipo de visita",
+      "uk": "Тип візиту"
     },
     "centro": {
       "it": "Centro",
-      "ro": "Centrul"
+      "ro": "Centrul",
+      "en": "Centre",
+      "es": "Centro",
+      "uk": "Центр"
     },
     "data_pref": {
       "it": "Data preferita",
-      "ro": "Data preferată"
+      "ro": "Data preferată",
+      "en": "Preferred date",
+      "es": "Fecha preferida",
+      "uk": "Бажана дата"
     },
     "quando": {
       "it": "Quando",
-      "ro": "Când"
+      "ro": "Când",
+      "en": "When",
+      "es": "Cuándo",
+      "uk": "Коли"
     },
     "fasce": [
       {
         "it": "di mattina",
-        "ro": "dimineața"
+        "ro": "dimineața",
+        "en": "in the morning",
+        "es": "por la mañana",
+        "uk": "вранці"
       },
       {
         "it": "di pomeriggio",
-        "ro": "după-amiaza"
+        "ro": "după-amiaza",
+        "en": "in the afternoon",
+        "es": "por la tarde",
+        "uk": "після обіду"
       }
     ],
     "prepara": {
       "it": "Prepara la richiesta",
-      "ro": "Pregătiți cererea"
+      "ro": "Pregătiți cererea",
+      "en": "Prepare the request",
+      "es": "Preparar la solicitud",
+      "uk": "Підготувати запит"
     },
     "richiesta_ok": {
       "it": "Richiesta salvata nella vostra agenda. Ora inviate l'email al centro.",
-      "ro": "Cererea a fost salvată în agenda dumneavoastră. Acum trimiteți e-mailul centrului."
+      "ro": "Cererea a fost salvată în agenda dumneavoastră. Acum trimiteți e-mailul centrului.",
+      "en": "Request saved in your diary. Now send the email to the centre.",
+      "es": "Solicitud guardada en su agenda. Ahora envíe el correo al centro.",
+      "uk": "Запит збережено у Вашому розкладі. Тепер надішліть лист до центру."
     },
     "email_centro": {
       "it": "Il centro riceverà questo testo in italiano:",
-      "ro": "Centrul va primi acest text în italiană:"
+      "ro": "Centrul va primi acest text în italiană:",
+      "en": "The centre will receive this text in Italian:",
+      "es": "El centro recibirá este texto en italiano:",
+      "uk": "Центр отримає цей текст італійською:"
     },
     "email_anteprima": {
-      "it": "Vorrei prenotare: {tipo}, se possibile il {data} {fascia}. Parlo rumeno: posso avere un mediatore linguistico?",
-      "ro": "Aș dori să programez: {tipo}, dacă este posibil pe {data}, {fascia}. Vorbesc română: pot avea un mediator lingvistic?"
+      "it": "Vorrei prenotare: {tipo}, se possibile il {data} {fascia}.",
+      "ro": "Aș dori să programez: {tipo}, dacă este posibil pe {data}, {fascia}.",
+      "en": "I would like to book: {tipo}, if possible on {data} {fascia}.",
+      "es": "Quisiera pedir cita: {tipo}, si es posible el {data} {fascia}.",
+      "uk": "Я хотіла б записатися: {tipo}, якщо можливо, {data} {fascia}."
     },
     "invia_email": {
       "it": "Invia l'email al centro",
-      "ro": "Trimiteți e-mailul centrului"
+      "ro": "Trimiteți e-mailul centrului",
+      "en": "Send the email to the centre",
+      "es": "Enviar el correo al centro",
+      "uk": "Надіслати лист до центру"
     },
     "chiudi": {
       "it": "Chiudi",
-      "ro": "Închideți"
+      "ro": "Închideți",
+      "en": "Close",
+      "es": "Cerrar",
+      "uk": "Закрити"
     },
     "prossima_visita": {
       "it": "La prossima visita",
-      "ro": "Următoarea vizită"
+      "ro": "Următoarea vizită",
+      "en": "Next visit",
+      "es": "Próxima visita",
+      "uk": "Наступний візит"
     },
     "cosa_portare": {
       "it": "Cosa portare",
-      "ro": "Ce să aduceți"
+      "ro": "Ce să aduceți",
+      "en": "What to bring",
+      "es": "Qué llevar",
+      "uk": "Що взяти"
     },
     "lista_andrei": {
       "it": "Lista preparata da Andrei.",
-      "ro": "Listă pregătită de Andrei."
+      "ro": "Listă pregătită de Andrei.",
+      "en": "List prepared by Andrei.",
+      "es": "Lista preparada por Andrei.",
+      "uk": "Список підготував Андрей."
     },
     "ics_visita": {
       "it": "Aggiungi la visita al calendario",
-      "ro": "Adăugați vizita în calendar"
+      "ro": "Adăugați vizita în calendar",
+      "en": "Add the visit to your calendar",
+      "es": "Añadir la visita al calendario",
+      "uk": "Додати візит у календар"
     },
     "nessuna_visita": {
       "it": "Nessuna visita in agenda.",
-      "ro": "Nu aveți nicio vizită în agendă."
+      "ro": "Nu aveți nicio vizită în agendă.",
+      "en": "No visits in the diary.",
+      "es": "No hay visitas en la agenda.",
+      "uk": "У розкладі немає візитів."
     },
     "domanda_extra": {
       "it": "Quando devo tornare per il prossimo controllo?",
-      "ro": "Când trebuie să revin la următorul control?"
+      "ro": "Când trebuie să revin la următorul control?",
+      "en": "When should I come back for the next check-up?",
+      "es": "¿Cuándo tengo que volver para el próximo control?",
+      "uk": "Коли мені прийти на наступний огляд?"
     },
-    "zile": [
-      "luni",
-      "marți",
-      "miercuri",
-      "joi",
-      "vineri",
-      "sâmbătă",
-      "duminică"
-    ],
-    "luni": [
-      "ian.",
-      "feb.",
-      "mar.",
-      "apr.",
-      "mai",
-      "iun.",
-      "iul.",
-      "aug.",
-      "sept.",
-      "oct.",
-      "nov.",
-      "dec."
-    ],
+    "zile": {
+      "it": [
+        "lunedì",
+        "martedì",
+        "mercoledì",
+        "giovedì",
+        "venerdì",
+        "sabato",
+        "domenica"
+      ],
+      "ro": [
+        "luni",
+        "marți",
+        "miercuri",
+        "joi",
+        "vineri",
+        "sâmbătă",
+        "duminică"
+      ],
+      "en": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "es": [
+        "lunes",
+        "martes",
+        "miércoles",
+        "jueves",
+        "viernes",
+        "sábado",
+        "domingo"
+      ],
+      "uk": [
+        "понеділок",
+        "вівторок",
+        "середа",
+        "четвер",
+        "пʼятниця",
+        "субота",
+        "неділя"
+      ]
+    },
+    "luni": {
+      "it": [
+        "gen.",
+        "feb.",
+        "mar.",
+        "apr.",
+        "mag.",
+        "giu.",
+        "lug.",
+        "ago.",
+        "set.",
+        "ott.",
+        "nov.",
+        "dic."
+      ],
+      "ro": [
+        "ian.",
+        "feb.",
+        "mar.",
+        "apr.",
+        "mai",
+        "iun.",
+        "iul.",
+        "aug.",
+        "sept.",
+        "oct.",
+        "nov.",
+        "dec."
+      ],
+      "en": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "es": [
+        "ene.",
+        "feb.",
+        "mar.",
+        "abr.",
+        "may.",
+        "jun.",
+        "jul.",
+        "ago.",
+        "sept.",
+        "oct.",
+        "nov.",
+        "dic."
+      ],
+      "uk": [
+        "січ.",
+        "лют.",
+        "бер.",
+        "квіт.",
+        "трав.",
+        "черв.",
+        "лип.",
+        "серп.",
+        "вер.",
+        "жовт.",
+        "лист.",
+        "груд."
+      ]
+    },
     "sincronizza": {
       "it": "Le scelte di questa pagina compaiono nell'agenda di Elena.",
-      "ro": "Alegerile din această pagină apar în agenda Elenei."
+      "ro": "Alegerile din această pagină apar în agenda Elenei.",
+      "en": "The choices on this page appear in Elena's diary.",
+      "es": "Las elecciones de esta página aparecen en la agenda de Elena.",
+      "uk": "Вибір на цій сторінці з'являється в розкладі Олени."
     },
     "oggi_breve": {
       "it": "oggi",
-      "ro": "azi"
+      "ro": "azi",
+      "en": "today",
+      "es": "hoy",
+      "uk": "сьогодні"
     },
     "adesso": {
       "it": "Adesso",
-      "ro": "Acum"
+      "ro": "Acum",
+      "en": "Now",
+      "es": "Ahora",
+      "uk": "Зараз"
     },
     "svuota": {
       "it": "Cancella le richieste (solo demo)",
-      "ro": "Ștergeți cererile (doar demo)"
+      "ro": "Ștergeți cererile (doar demo)",
+      "en": "Delete the requests (demo only)",
+      "es": "Borrar las solicitudes (solo demo)",
+      "uk": "Видалити запити (лише демо)"
+    },
+    "email_mediatore": {
+      "it": "Parlo {lingua}: posso avere un mediatore linguistico?",
+      "ro": "Vorbesc {lingua}: pot avea un mediator lingvistic?",
+      "en": "I speak {lingua}: can I have a language mediator?",
+      "es": "Hablo {lingua}: ¿puedo tener un mediador lingüístico?",
+      "uk": "Я розмовляю {lingua}: чи можу я мати мовного посередника?"
+    },
+    "per_elena": {
+      "it": "Per Elena · testo grande",
+      "ro": "Pentru Elena · în română",
+      "en": "For Elena · in English",
+      "es": "Para Elena · en español",
+      "uk": "Для Олени · українською"
+    },
+    "per_elena_domande": {
+      "it": "Per Elena · domande per il medico",
+      "ro": "Pentru Elena · întrebări pentru medic",
+      "en": "For Elena · questions for the doctor",
+      "es": "Para Elena · preguntas para el médico",
+      "uk": "Для Олени · запитання до лікаря"
+    },
+    "benvenuto": {
+      "it": "Benvenuti in Due Voci",
+      "ro": "Bine ați venit în Due Voci",
+      "en": "Welcome to Due Voci",
+      "es": "Bienvenidos a Due Voci",
+      "uk": "Ласкаво просимо до Due Voci"
+    },
+    "lingue_titolo": {
+      "it": "Quali lingue parlate?",
+      "ro": "Ce limbi vorbiți?",
+      "en": "Which languages do you speak?",
+      "es": "¿Qué idiomas hablan?",
+      "uk": "Якими мовами Ви розмовляєте?"
+    },
+    "lingua_caregiver": {
+      "it": "Lingua di chi si prende cura",
+      "ro": "Limba celui care are grijă",
+      "en": "Language of the caregiver",
+      "es": "Idioma de quien cuida",
+      "uk": "Мова доглядача"
+    },
+    "lingua_caregiver_nota": {
+      "it": "Per ora la vista del caregiver è in italiano: è la lingua dei servizi e dei centri.",
+      "ro": "Deocamdată ecranul aparținătorului este în italiană: este limba serviciilor și a centrelor.",
+      "en": "For now the caregiver's view is in Italian: it is the language of the services and centres.",
+      "es": "Por ahora la vista del cuidador está en italiano: es el idioma de los servicios y de los centros.",
+      "uk": "Поки що екран доглядача італійською: це мова служб і центрів."
+    },
+    "lingua_paziente": {
+      "it": "Lingua del paziente",
+      "ro": "Limba pacientului",
+      "en": "Language of the patient",
+      "es": "Idioma del paciente",
+      "uk": "Мова пацієнта"
+    },
+    "anziano": {
+      "it": "Il paziente è anziano o fa fatica a leggere e a sentire",
+      "ro": "Pacientul este în vârstă sau citește și aude cu greutate",
+      "en": "The patient is elderly or has difficulty reading and hearing",
+      "es": "El paciente es mayor o le cuesta leer y oír",
+      "uk": "Пацієнт літній або йому важко читати й чути"
+    },
+    "anziano_nota": {
+      "it": "Testo molto grande e voce più lenta in tutte le sue schermate.",
+      "ro": "Text foarte mare și voce mai lentă pe toate ecranele lui.",
+      "en": "Very large text and slower voice on all their screens.",
+      "es": "Texto muy grande y voz más lenta en todas sus pantallas.",
+      "uk": "Дуже великий шрифт і повільніший голос на всіх його екранах."
+    },
+    "stessa_lingua": {
+      "it": "Stessa lingua: il paziente avrà la sua versione semplice, a caratteri grandi e con la voce.",
+      "ro": "Aceeași limbă: pacientul va avea versiunea lui simplă, cu litere mari și cu voce.",
+      "en": "Same language: the patient will get their own simple version, in large print and with voice.",
+      "es": "Mismo idioma: el paciente tendrá su versión sencilla, con letra grande y con voz.",
+      "uk": "Та сама мова: пацієнт матиме свою просту версію, великим шрифтом і з голосом."
+    },
+    "continua": {
+      "it": "Continua",
+      "ro": "Continuați",
+      "en": "Continue",
+      "es": "Continuar",
+      "uk": "Продовжити"
+    },
+    "indietro_lingue": {
+      "it": "↩ Lingue",
+      "ro": "↩ Limbi",
+      "en": "↩ Languages",
+      "es": "↩ Idiomas",
+      "uk": "↩ Мови"
+    },
+    "ascolta": {
+      "it": "Ascolta",
+      "ro": "Ascultă",
+      "en": "Listen",
+      "es": "Escuchar",
+      "uk": "Слухати"
+    }
+  },
+  "nota_lingua": {
+    "it": "La paziente parla {lingua}: serve un mediatore linguistico alla visita.",
+    "ro": "Pacienta vorbește {lingua}: este nevoie de un mediator lingvistic la vizită.",
+    "en": "The patient speaks {lingua}: a language mediator is needed at the visit.",
+    "es": "La paciente habla {lingua}: se necesita un mediador lingüístico en la visita.",
+    "uk": "Пацієнтка розмовляє {lingua}: на візиті потрібен мовний посередник."
+  },
+  "nota_base": {
+    "it": "Arriva da {casa} ({km} km); l'accompagna il figlio Andrei, che fa da caregiver.",
+    "ro": "Vine din {casa} ({km} km); este însoțită de fiul ei, Andrei, care îi acordă îngrijire.",
+    "en": "She travels from {casa} ({km} km), accompanied by her son Andrei, her caregiver.",
+    "es": "Viene de {casa} ({km} km); la acompaña su hijo Andrei, que la cuida.",
+    "uk": "Приїжджає з {casa} ({km} км); її супроводжує син Андрей, який доглядає за нею."
+  },
+  "nota_anziano": {
+    "it": "Fa fatica a leggere e a sentire: parlate piano, con frasi brevi, e date le indicazioni anche per iscritto, a caratteri grandi.",
+    "ro": "Citește și aude cu greutate: vorbiți rar, cu fraze scurte, și dați indicațiile și în scris, cu litere mari.",
+    "en": "She has difficulty reading and hearing: speak slowly, in short sentences, and give instructions in writing too, in large print.",
+    "es": "Le cuesta leer y oír: hable despacio, con frases cortas, y dé las indicaciones también por escrito, con letra grande.",
+    "uk": "Їй важко читати й чути: говоріть повільно, короткими реченнями, і давайте вказівки також письмово, великим шрифтом."
+  },
+  "fase_breve": {
+    "PHASE1": {
+      "it": "fase 1",
+      "ro": "faza 1",
+      "en": "phase 1",
+      "es": "fase 1",
+      "uk": "фаза 1"
+    },
+    "PHASE2": {
+      "it": "fase 2",
+      "ro": "faza 2",
+      "en": "phase 2",
+      "es": "fase 2",
+      "uk": "фаза 2"
+    },
+    "PHASE3": {
+      "it": "fase 3",
+      "ro": "faza 3",
+      "en": "phase 3",
+      "es": "fase 3",
+      "uk": "фаза 3"
+    },
+    "PHASE4": {
+      "it": "fase 4",
+      "ro": "faza 4",
+      "en": "phase 4",
+      "es": "fase 4",
+      "uk": "фаза 4"
+    },
+    "NA": {
+      "it": "senza fase",
+      "ro": "fără fază",
+      "en": "no phase",
+      "es": "sin fase",
+      "uk": "без фази"
+    },
+    "OSSERVAZIONALE": {
+      "it": "osservazionale",
+      "ro": "observațional",
+      "en": "observational",
+      "es": "observacional",
+      "uk": "спостережне"
+    }
+  },
+  "nomi_lingua": {
+    "it": {
+      "it": "italiano",
+      "ro": "italiană",
+      "en": "Italian",
+      "es": "italiano",
+      "uk": "італійською"
+    },
+    "ro": {
+      "it": "rumeno",
+      "ro": "română",
+      "en": "Romanian",
+      "es": "rumano",
+      "uk": "румунською"
+    },
+    "en": {
+      "it": "inglese",
+      "ro": "engleză",
+      "en": "English",
+      "es": "inglés",
+      "uk": "англійською"
+    },
+    "es": {
+      "it": "spagnolo",
+      "ro": "spaniolă",
+      "en": "Spanish",
+      "es": "español",
+      "uk": "іспанською"
+    },
+    "uk": {
+      "it": "ucraino",
+      "ro": "ucraineană",
+      "en": "Ukrainian",
+      "es": "ucraniano",
+      "uk": "українською"
     }
   }
 }

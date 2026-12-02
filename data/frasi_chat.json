@@ -1,141 +1,228 @@
 {
-  "nota": "Frasi della chat con il centro. Rumeno in registro formale (dumneavoastră), rivisto da un'IA in due passaggi: da far verificare a una persona madrelingua prima del pilota.",
-  "verificata_da": "revisione IA – da verificare con madrelingua",
+  "nota": "Frasi della chat. Registro formale, revisione IA: da verificare con persone madrelingua.",
+  "verificata_da": "revisione IA – da verificare con madrelingua (RO, EN, ES, UK)",
   "nomi": {
     "caregiver": "Andrei (figlio di Elena)",
     "medico": "Centro di Roma – medico o infermiere (fittizio)"
   },
   "contesto_demo": {
     "paziente": "Elena, 50 anni (persona sintetica)",
-    "lingua": "Rumeno",
-    "bisogni": "Mediatore linguistico alla visita; arriva da Rieti (viaggio)",
     "piano_terapeutico": "In scadenza: vedere la sezione Organizzarsi"
   },
   "caregiver": [
     {
       "it": "Il piano terapeutico di mia madre scade il {data}. Possiamo prenotare il rinnovo?",
-      "ro": "Planul terapeutic al mamei mele expiră pe {data}. Putem programa reînnoirea?"
+      "ro": "Planul terapeutic al mamei mele expiră pe {data}. Putem programa reînnoirea?",
+      "en": "My mother's treatment plan expires on {data}. Can we book the renewal?",
+      "es": "El plan terapéutico de mi madre vence el {data}. ¿Podemos pedir cita para la renovación?",
+      "uk": "План лікування моєї мами закінчується {data}. Чи можемо ми записатися на поновлення?"
     },
     {
-      "it": "Mia madre parla rumeno: è possibile avere un mediatore linguistico alla visita?",
-      "ro": "Mama mea vorbește română: este posibil să avem un mediator lingvistic la vizită?"
+      "it": "Mia madre parla {lingua}: è possibile avere un mediatore linguistico alla visita?",
+      "ro": "Mama mea vorbește {lingua}: este posibil să avem un mediator lingvistic la vizită?",
+      "en": "My mother speaks {lingua}: is it possible to have a language mediator at the visit?",
+      "es": "Mi madre habla {lingua}: ¿es posible tener un mediador lingüístico en la visita?",
+      "uk": "Моя мама розмовляє {lingua}: чи можна мати мовного посередника на візиті?",
+      "solo_lingua_straniera": true
     },
     {
       "it": "Quali documenti dobbiamo portare alla visita?",
-      "ro": "Ce documente trebuie să aducem la vizită?"
+      "ro": "Ce documente trebuie să aducem la vizită?",
+      "en": "Which documents should we bring to the visit?",
+      "es": "¿Qué documentos tenemos que llevar a la visita?",
+      "uk": "Які документи нам треба взяти на візит?"
     },
     {
       "it": "Veniamo da fuori città: a che ora conviene arrivare?",
-      "ro": "Venim din alt oraș: la ce oră e bine să ajungem?"
+      "ro": "Venim din alt oraș: la ce oră e bine să ajungem?",
+      "en": "We are coming from out of town: what time should we arrive?",
+      "es": "Venimos de fuera de la ciudad: ¿a qué hora conviene llegar?",
+      "uk": "Ми їдемо з іншого міста: о котрій краще приїхати?"
     },
     {
       "it": "Mia madre ha una domanda sullo studio clinico che abbiamo visto: possiamo parlarne alla visita?",
-      "ro": "Mama mea are o întrebare despre studiul clinic pe care l-am văzut: putem vorbi despre asta la vizită?"
+      "ro": "Mama mea are o întrebare despre studiul clinic pe care l-am văzut: putem vorbi despre asta la vizită?",
+      "en": "My mother has a question about the clinical study we saw: can we talk about it at the visit?",
+      "es": "Mi madre tiene una pregunta sobre el estudio clínico que vimos: ¿podemos hablarlo en la visita?",
+      "uk": "У мами є запитання про клінічне дослідження, яке ми бачили: чи можемо обговорити його на візиті?"
     },
     {
       "it": "Grazie, confermiamo.",
-      "ro": "Mulțumim, confirmăm."
+      "ro": "Mulțumim, confirmăm.",
+      "en": "Thank you, we confirm.",
+      "es": "Gracias, confirmamos.",
+      "uk": "Дякуємо, підтверджуємо."
     }
   ],
   "medico": [
     {
       "it": "Visita confermata il {data}.",
-      "ro": "Vizita este confirmată pe {data}."
+      "ro": "Vizita este confirmată pe {data}.",
+      "en": "Visit confirmed on {data}.",
+      "es": "Visita confirmada el {data}.",
+      "uk": "Візит підтверджено на {data}."
     },
     {
       "it": "Portate il piano terapeutico, la tessera sanitaria e l'elenco dei farmaci che prende.",
-      "ro": "Aduceți planul terapeutic, tessera sanitaria (cardul de sănătate) și lista medicamentelor pe care le ia."
+      "ro": "Aduceți planul terapeutic, tessera sanitaria (cardul de sănătate) și lista medicamentelor pe care le ia.",
+      "en": "Bring the treatment plan, the health card and the list of medicines she takes.",
+      "es": "Traigan el plan terapéutico, la tarjeta sanitaria y la lista de medicamentos que toma.",
+      "uk": "Візьміть план лікування, медичну картку та список ліків, які вона приймає."
     },
     {
       "it": "Prenotiamo noi il mediatore linguistico per la visita.",
-      "ro": "Rezervăm noi mediatorul lingvistic pentru vizită."
+      "ro": "Rezervăm noi mediatorul lingvistic pentru vizită.",
+      "en": "We will book the language mediator for the visit.",
+      "es": "Nosotros reservamos el mediador lingüístico para la visita.",
+      "uk": "Ми самі замовимо мовного посередника на візит.",
+      "solo_lingua_straniera": true
     },
     {
       "it": "Arrivate 30 minuti prima per l'accettazione.",
-      "ro": "Veniți cu 30 de minute mai devreme pentru înregistrare."
+      "ro": "Veniți cu 30 de minute mai devreme pentru înregistrare.",
+      "en": "Arrive 30 minutes early for check-in.",
+      "es": "Lleguen 30 minutos antes para la admisión.",
+      "uk": "Приїжджайте на 30 хвилин раніше для реєстрації."
     },
     {
       "it": "Ne parliamo di persona alla visita.",
-      "ro": "Discutăm personal, la vizită."
+      "ro": "Discutăm personal, la vizită.",
+      "en": "We will talk about it in person at the visit.",
+      "es": "Lo hablamos en persona en la visita.",
+      "uk": "Обговоримо це особисто на візиті."
     },
     {
       "it": "Per le urgenze non usate questa chat: chiamate il 112.",
-      "ro": "Pentru urgențe nu folosiți acest chat: sunați la 112."
+      "ro": "Pentru urgențe nu folosiți acest chat: sunați la 112.",
+      "en": "For emergencies do not use this chat: call 112.",
+      "es": "Para urgencias no usen este chat: llamen al 112.",
+      "uk": "У невідкладних випадках не користуйтеся цим чатом: телефонуйте 112."
     }
   ],
   "avvisi": {
     "libero_it": "Messaggio scritto liberamente: non viene tradotto.",
-    "libero_ro": "Mesaj scris liber, în italiană: nu este tradus. Rugați-l pe Andrei sau pe un mediator să vă explice."
+    "libero_paziente": {
+      "it": "Messaggio scritto liberamente: chiedete ad Andrei di spiegarvelo, se serve.",
+      "ro": "Mesaj scris liber, în italiană: nu este tradus. Rugați-l pe Andrei sau pe un mediator să vă explice.",
+      "en": "Message written freely in Italian: it is not translated. Ask Andrei or a mediator to explain it to you.",
+      "es": "Mensaje escrito libremente en italiano: no está traducido. Pida a Andrei o a un mediador que se lo explique.",
+      "uk": "Повідомлення написане довільно італійською і не перекладене. Попросіть Андрея або посередника пояснити його."
+    }
   },
   "ui": {
     "titolo": {
       "it": "Chat con il centro",
-      "ro": "Chat cu centrul"
+      "ro": "Chat cu centrul",
+      "en": "Chat with the centre",
+      "es": "Chat con el centro",
+      "uk": "Чат із центром"
     },
     "sottotitolo": {
-      "it": "Andrei scrive al centro in italiano, il centro risponde con un clic, Elena legge tutto in rumeno e lo può ascoltare.",
-      "ro": "Andrei scrie centrului în italiană, centrul răspunde cu un clic, iar Elena citește totul în română și poate asculta."
+      "it": "Andrei scrive al centro in italiano, il centro risponde con un clic, Elena legge tutto nella sua lingua e lo può ascoltare.",
+      "ro": "Andrei scrie centrului în italiană, centrul răspunde cu un clic, iar Elena citește totul în limba ei și poate asculta.",
+      "en": "Andrei writes to the centre in Italian, the centre replies with one click, Elena reads everything in her language and can listen to it.",
+      "es": "Andrei escribe al centro en italiano, el centro responde con un clic y Elena lee todo en su idioma y puede escucharlo.",
+      "uk": "Андрей пише до центру італійською, центр відповідає одним натисканням, а Олена читає все своєю мовою і може прослухати."
     },
     "chi": {
       "it": "Chi sta usando la chat?",
-      "ro": "Cine folosește chatul?"
+      "ro": "Cine folosește chatul?",
+      "en": "Who is using the chat?",
+      "es": "¿Quién usa el chat?",
+      "uk": "Хто користується чатом?"
     },
     "viste": {
       "caregiver": "🧑 Andrei · caregiver",
       "medico": "🩺 Centro · medico o infermiere",
-      "paziente": "🧓 Elena · pacienta"
+      "paziente": "🧓 Elena · paziente"
     },
     "scrivi": {
       "caregiver": "Scrivi al centro",
       "medico": "Rispondi ad Andrei ed Elena"
     },
     "pronti": {
-      "it": "Messaggi pronti: toccane uno per inviarlo. Elena lo leggerà in rumeno con frasi fisse.",
-      "ro": ""
+      "it": "Messaggi pronti: toccane uno per inviarlo. Elena lo leggerà nella sua lingua, con frasi fisse.",
+      "ro": "Mesaje pregătite: atingeți unul pentru a-l trimite.",
+      "en": "Ready messages: tap one to send it.",
+      "es": "Mensajes preparados: toque uno para enviarlo.",
+      "uk": "Готові повідомлення: торкніться, щоб надіслати."
     },
     "data": {
       "it": "Data da inserire nei messaggi",
-      "ro": "Data"
+      "ro": "Data",
+      "en": "Date to insert in the messages",
+      "es": "Fecha para los mensajes",
+      "uk": "Дата для повідомлень"
     },
     "libero": {
       "it": "Scrivere un messaggio libero (solo in italiano, non viene tradotto)",
-      "ro": ""
+      "ro": "",
+      "en": "Write a free message (Italian only, not translated)",
+      "es": "Escribir un mensaje libre (solo en italiano, no se traduce)",
+      "uk": "Написати довільне повідомлення (лише італійською, без перекладу)"
     },
     "invia": {
       "it": "Invia",
-      "ro": "Trimite"
+      "ro": "Trimite",
+      "en": "Send",
+      "es": "Enviar",
+      "uk": "Надіслати"
     },
     "vuoto": {
       "it": "Ancora nessun messaggio.",
-      "ro": "Încă nu există mesaje."
+      "ro": "Încă nu există mesaje.",
+      "en": "No messages yet.",
+      "es": "Todavía no hay mensajes.",
+      "uk": "Повідомлень ще немає."
     },
     "aggiorna": {
       "it": "Aggiorna",
-      "ro": "Actualizează"
+      "ro": "Actualizează",
+      "en": "Refresh",
+      "es": "Actualizar",
+      "uk": "Оновити"
     },
     "elena_legge": {
       "it": "Elena legge:",
-      "ro": "Elena citește:"
+      "ro": "Elena citește:",
+      "en": "Elena reads:",
+      "es": "Elena lee:",
+      "uk": "Олена читає:"
     },
     "tu": {
       "it": "Tu",
-      "ro": "Dumneavoastră"
+      "ro": "Dumneavoastră",
+      "en": "You",
+      "es": "Usted",
+      "uk": "Ви"
     },
     "elena_intro": {
-      "it": "I messaggi del centro e di Andrei, in rumeno.",
-      "ro": "Mesajele de la centru și de la Andrei, în română."
+      "it": "I messaggi del centro e di Andrei, nella vostra lingua.",
+      "ro": "Mesajele de la centru și de la Andrei, în limba dumneavoastră.",
+      "en": "Messages from the centre and from Andrei, in your language.",
+      "es": "Los mensajes del centro y de Andrei, en su idioma.",
+      "uk": "Повідомлення від центру та від Андрея Вашою мовою."
     },
     "avviso": {
       "it": "Chat dimostrativa con dati sintetici: i messaggi restano su questo computer. Non usarla per le urgenze: chiama il 112. Le decisioni sulla cura le prende solo il medico.",
-      "ro": "Chat demonstrativ cu date fictive. Pentru urgențe sunați la 112. Deciziile despre tratament le ia doar medicul."
+      "ro": "Chat demonstrativ cu date fictive. Pentru urgențe sunați la 112. Deciziile despre tratament le ia doar medicul.",
+      "en": "Demo chat with synthetic data. For emergencies call 112. Only the doctor makes decisions about treatment.",
+      "es": "Chat de demostración con datos ficticios. Para urgencias llame al 112. Las decisiones sobre el tratamiento las toma solo el médico.",
+      "uk": "Демонстраційний чат із вигаданими даними. У невідкладних випадках телефонуйте 112. Рішення щодо лікування ухвалює лише лікар."
     },
     "svuota": {
       "it": "Svuota la chat (solo demo)",
-      "ro": ""
+      "ro": "",
+      "en": "Clear the chat (demo only)",
+      "es": "Vaciar el chat (solo demo)",
+      "uk": "Очистити чат (лише демо)"
     },
     "scheda_paziente": {
       "it": "Scheda della paziente",
-      "ro": ""
+      "ro": "",
+      "en": "Patient card",
+      "es": "Ficha de la paciente",
+      "uk": "Картка пацієнтки"
     },
     "nomi_brevi": {
       "caregiver": "Andrei",
@@ -143,8 +230,20 @@
       "paziente": "Elena"
     }
   },
-  "nomi_ro": {
-    "caregiver": "Andrei (fiul dumneavoastră)",
-    "medico": "Centrul din Roma – medic sau asistentă (fictiv)"
+  "nomi_paziente": {
+    "caregiver": {
+      "it": "Andrei (vostro figlio)",
+      "ro": "Andrei (fiul dumneavoastră)",
+      "en": "Andrei (your son)",
+      "es": "Andrei (su hijo)",
+      "uk": "Андрей (Ваш син)"
+    },
+    "medico": {
+      "it": "Centro di Roma – medico o infermiere (fittizio)",
+      "ro": "Centrul din Roma – medic sau asistentă (fictiv)",
+      "en": "Rome centre – doctor or nurse (fictitious)",
+      "es": "Centro de Roma – médico o enfermero (ficticio)",
+      "uk": "Центр у Римі – лікар або медсестра (вигаданий)"
+    }
   }
 }

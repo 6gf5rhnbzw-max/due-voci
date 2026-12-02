@@ -22,28 +22,33 @@ Non possiamo accorciare quei 393 giorni, ma possiamo evitare che se ne aggiungan
 
 ## Cosa fa l'app
 
-### Primo passo: "Chi sei? · Cine sunteți?"
-Si sceglie se si è il **caregiver** o il **paziente**. Le due viste mostrano lo stesso percorso in modo diverso, e si può cambiare profilo in ogni momento.
+### Primo passo: le lingue (nessun account)
+Si sceglie la **lingua del paziente** tra italiano, rumeno, inglese, spagnolo e ucraino; quella del caregiver per ora è l'italiano, la lingua dei servizi e dei centri.
+Un interruttore indica se il **paziente è anziano o fa fatica a leggere e a sentire**: in tutte le sue schermate il testo diventa molto grande e la voce più lenta, e la nota per il medico lo segnala.
+Se caregiver e paziente parlano la stessa lingua, la "seconda voce" è la versione semplice e grande per il paziente, e spariscono le parti sul mediatore linguistico.
+
+### Secondo passo: "Chi sei?"
+Si sceglie se si è il **caregiver** o il **paziente**. Le due viste mostrano lo stesso percorso in modo diverso, e si può cambiare profilo (o tornare alle lingue) in ogni momento.
 
 ### Vista caregiver (Andrei, in italiano)
 | Sezione | Cosa vede |
 |---|---|
-| **① Capire** | Studi clinici **in reclutamento entro 150 km da casa**, in diretta da ClinicalTrials.gov, come schede con le informazioni base. Toccando una scheda si aprono tutti i dettagli in italiano e in rumeno, con il link al sito ufficiale. Sotto: il viaggio di un farmaco in 7 tappe, con "Elena è qui" e il dato dei 393 giorni. |
-| **② Orientarsi** | Sedi dello studio con la distanza da casa e la mappa, **domande da portare al medico** (italiano per il medico, rumeno per Elena con la voce), nota per il medico ed email pronta al centro. |
-| **③ Organizzarsi** | **Semaforo di urgenza** per il rinnovo del piano terapeutico, data entro cui prenotare, checklist dei documenti e del viaggio, promemoria `.ics` per il calendario, email pronta per il rinnovo, scheda in rumeno per Elena. |
+| **① Capire** | Studi clinici **in reclutamento entro 150 km da casa**, in diretta da ClinicalTrials.gov, come schede con le informazioni base. Toccando una scheda si aprono tutti i dettagli in italiano e nella lingua di Elena, con il link al sito ufficiale. Sotto: il viaggio di un farmaco in 7 tappe, con "Elena è qui" e il dato dei 393 giorni. |
+| **② Orientarsi** | Sedi dello studio con la distanza da casa e la mappa, **domande da portare al medico** (italiano per il medico, la lingua di Elena per lei, con la voce), nota per il medico ed email pronta al centro. |
+| **③ Organizzarsi** | **Semaforo di urgenza** per il rinnovo del piano terapeutico, data entro cui prenotare, checklist dei documenti e del viaggio, promemoria `.ics` per il calendario, email pronta per il rinnovo, scheda per Elena nella sua lingua. |
 
-### Vista paziente (Elena, in rumeno)
-Quello che Andrei sceglie diventa l'**agenda di Elena**, a caratteri grandi e con il pulsante "Ascultă" per ascoltare:
-- **① Agenda mea**: il prossimo impegno, gli impegni dei prossimi giorni (visite, esami, iniezioni, rinnovo e scadenza del piano) e le medicine di oggi da spuntare, senza dosi ("come scritto dal medico nel piano terapeutico").
-- **② Pentru vizită**: la prossima visita, cosa portare (la lista di Andrei) e le domande per il medico, in rumeno e in italiano da mostrare al medico.
-- **③ Studii clinice**: gli studi vicini a casa, spiegati in rumeno.
-- **"Programez singur(ă) o vizită"**: Elena può chiedere da sola una visita. La richiesta entra nella sua agenda e le viene preparata l'email per il centro in italiano, con l'anteprima in rumeno.
+### Vista paziente (Elena, nella sua lingua)
+Quello che Andrei sceglie diventa l'**agenda di Elena**, a caratteri grandi e con il pulsante "Ascolta" nella sua lingua:
+- **① La mia agenda**: il prossimo impegno, gli impegni dei prossimi giorni (visite, esami, iniezioni, rinnovo e scadenza del piano) e le medicine di oggi da spuntare, senza dosi ("come scritto dal medico nel piano terapeutico").
+- **② Per la visita**: la prossima visita, cosa portare (la lista di Andrei) e le domande per il medico, nella sua lingua e in italiano da mostrare al medico.
+- **③ Studi clinici**: gli studi vicini a casa, spiegati nella sua lingua.
+- **"Prenoto da solo una visita"**: Elena può chiedere da sola una visita. La richiesta entra nella sua agenda e le viene preparata l'email per il centro in italiano, con l'anteprima nella sua lingua.
 
 ### Chat con il centro
-Tre viste: Andrei, il centro ed Elena. Andrei e il centro scrivono con **messaggi pronti** (un tocco e il messaggio parte); Elena li legge in rumeno e li può ascoltare. Il messaggio libero resta in italiano e non viene tradotto: a Elena arriva l'avviso di chiedere ad Andrei o a un mediatore.
+Tre viste: Andrei, il centro ed Elena. Andrei e il centro scrivono con **messaggi pronti** (un tocco e il messaggio parte); Elena li legge nella sua lingua e li può ascoltare. Il messaggio libero resta in italiano e non viene tradotto: a Elena arriva l'avviso di chiedere ad Andrei o a un mediatore.
 
 ## Le regole che ci siamo dati
-1. **Nessuna traduzione automatica a runtime.** Tutti i testi per l'utente sono frasi fisse in `data/*.json`, in italiano e in rumeno.
+1. **Nessuna traduzione automatica a runtime.** Tutti i testi per l'utente sono frasi fisse in `data/*.json`, in italiano, rumeno, inglese, spagnolo e ucraino.
 2. **Due voci sempre.** Ogni schermata esiste per chi organizza e per chi si cura.
 3. **Nessun consiglio clinico.** Niente idoneità, niente dosi. Titoli e testi del registro restano in originale, con l'invito a farseli spiegare dal medico.
 4. **Solo dati sintetici o open data.** Niente account, nessun dato di pazienti veri.
@@ -84,7 +89,7 @@ Prima di una nuova demo: "Svuota la chat (solo demo)" nella chat e "Ștergeți c
 Nota: il registro geolocalizza alcune sedi di Milano in Italia centrale. L'app corregge queste coordinate (`studi.py`), altrimenti Milano risulterebbe a 47 km da Rieti.
 
 ## Limiti dichiarati
-- **Le frasi in rumeno sono una revisione fatta con l'IA**, in registro formale. **Non sono ancora state verificate da una persona madrelingua**: va fatto prima di un pilota.
+- **Le traduzioni (rumeno, inglese, spagnolo, ucraino) sono una revisione fatta con l'IA**, in registro formale. **Non sono ancora state verificate da persone madrelingua**: va fatto prima di un pilota.
 - Tempi d'attesa e centri sono sintetici: il semaforo è un prototipo.
 - La chat e l'agenda condivisa usano file locali (`data/chat_demo.json`, `data/piano_demo.json`): vanno bene per una demo su un computer, non per un servizio reale.
 - Gestiamo solo la parte informativa e amministrativa; l'inquadramento rispetto al Regolamento UE sui dispositivi medici va verificato con esperti.

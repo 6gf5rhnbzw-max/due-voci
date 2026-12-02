@@ -1,14 +1,85 @@
 {
   "nota": "Patologie selezionabili: etichetta IT, etichetta RO, query in inglese per ClinicalTrials.gov. Owner: ruolo B.",
   "patologie": [
-    {"it": "Psoriasi", "ro": "Psoriazis", "query": "psoriasis"},
-    {"it": "Artrite reumatoide", "ro": "Poliartrită reumatoidă", "query": "rheumatoid arthritis"},
-    {"it": "Sclerosi multipla", "ro": "Scleroză multiplă", "query": "multiple sclerosis"},
-    {"it": "Emicrania", "ro": "Migrenă", "query": "migraine"},
-    {"it": "Dermatite atopica", "ro": "Dermatită atopică", "query": "atopic dermatitis"},
-    {"it": "BPCO (broncopneumopatia cronica ostruttiva)", "ro": "BPOC (bronhopneumopatie obstructivă cronică)", "query": "chronic obstructive pulmonary disease"}
+    {
+      "it": "Psoriasi",
+      "ro": "Psoriazis",
+      "query": "psoriasis",
+      "en": "Psoriasis",
+      "es": "Psoriasis",
+      "uk": "Псоріаз"
+    },
+    {
+      "it": "Artrite reumatoide",
+      "ro": "Poliartrită reumatoidă",
+      "query": "rheumatoid arthritis",
+      "en": "Rheumatoid arthritis",
+      "es": "Artritis reumatoide",
+      "uk": "Ревматоїдний артрит"
+    },
+    {
+      "it": "Sclerosi multipla",
+      "ro": "Scleroză multiplă",
+      "query": "multiple sclerosis",
+      "en": "Multiple sclerosis",
+      "es": "Esclerosis múltiple",
+      "uk": "Розсіяний склероз"
+    },
+    {
+      "it": "Emicrania",
+      "ro": "Migrenă",
+      "query": "migraine",
+      "en": "Migraine",
+      "es": "Migraña",
+      "uk": "Мігрень"
+    },
+    {
+      "it": "Dermatite atopica",
+      "ro": "Dermatită atopică",
+      "query": "atopic dermatitis",
+      "en": "Atopic dermatitis",
+      "es": "Dermatitis atópica",
+      "uk": "Атопічний дерматит"
+    },
+    {
+      "it": "BPCO (broncopneumopatia cronica ostruttiva)",
+      "ro": "BPOC (bronhopneumopatie obstructivă cronică)",
+      "query": "chronic obstructive pulmonary disease",
+      "en": "COPD (chronic obstructive pulmonary disease)",
+      "es": "EPOC (enfermedad pulmonar obstructiva crónica)",
+      "uk": "ХОЗЛ (хронічне обструктивне захворювання легень)"
+    }
   ],
-  "lingue_genitore": [
-    {"it": "Rumeno", "codice": "ro", "voce": "ro-RO"}
+  "lingue": [
+    {
+      "codice": "it",
+      "nome": "Italiano",
+      "nome_it": "Italiano",
+      "voce": "it-IT"
+    },
+    {
+      "codice": "ro",
+      "nome": "Română",
+      "nome_it": "Rumeno",
+      "voce": "ro-RO"
+    },
+    {
+      "codice": "en",
+      "nome": "English",
+      "nome_it": "Inglese",
+      "voce": "en-GB"
+    },
+    {
+      "codice": "es",
+      "nome": "Español",
+      "nome_it": "Spagnolo",
+      "voce": "es-ES"
+    },
+    {
+      "codice": "uk",
+      "nome": "Українська",
+      "nome_it": "Ucraino",
+      "voce": "uk-UA"
+    }
   ]
 }
